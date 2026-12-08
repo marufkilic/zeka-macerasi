@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yavuz Selim'in Zekâ Macerası</title>
-<meta name="claude:search" content="Çocuklar için tablette oynanan, okuma gerektirmeyen görsel zekâ oyunları: sıradaki şekli bulma, farklı olanı bulma, eksik kareyi tamamlama, küp sayma ve görsel hafıza. Bir baykuş maskotu eşliğinde kolaydan zora giden sorular, yıldızlar, rozetler ve ebeveyn için ilerleme ekranı var. BİLSEM tarama sınavındaki soru türlerine benzeyen bir alıştırma oyunu.">
+<meta name="claude:search" content="Çocuklar için tablette oynanan, okuma gerektirmeyen görsel zekâ oyunları: sıradaki şekli bulma, farklı olanı bulma, eksik kareyi tamamlama, küp sayma, görsel hafıza, ayna görüntüsü ve kâğıt katlama. Bir baykuş maskotu eşliğinde kolaydan zora giden sorular, yıldızlar, rozetler ve ebeveyn için ilerleme ekranı var. BİLSEM tarama sınavındaki soru türlerine benzeyen bir alıştırma oyunu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -59,6 +59,12 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:6px 0 0;font-weight:80
 .cell.blank{background:#efe2c6;box-shadow:inset 0 -4px 0 #e0cfa9}
 .grid{display:grid;gap:clamp(6px,1.2vw,12px)}
 .cubefig{width:min(520px,82vw);height:clamp(200px,36vh,340px)}
+.mir{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,32px)}
+.mir .big{width:clamp(120px,24vw,220px);height:clamp(120px,24vw,220px);background:#fff;border-radius:18px;display:grid;place-items:center;box-shadow:inset 0 -4px 0 #eadcc0}
+.mir .big svg{width:86%;height:86%}
+.mir .big.q{background:#fff1b8;font-size:clamp(44px,8vw,72px);font-weight:800;color:#b5793d;box-shadow:inset 0 0 0 4px #e2b84c}
+.mline{width:10px;align-self:stretch;min-height:120px;border-radius:5px;background:linear-gradient(#cfeaff,#4aa3e8);box-shadow:0 0 14px #9fd3ff}
+.mir .to{width:clamp(36px,6vw,60px);flex:none;color:var(--wood)}
 .tbar{height:12px;width:min(420px,80%);background:#eadcc0;border-radius:6px;overflow:hidden}
 .tbar i{display:block;height:100%;width:100%;background:var(--wood);border-radius:6px;transition:width linear}
 .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
@@ -129,7 +135,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:6px 0 0;font-weight:80
     <h1>Ebeveyn ekranı</h1>
     <div class="panel" style="margin-top:14px">
       <div id="stats"></div>
-      <p class="note">Sorular 3. sınıf seviyesine göre ayarlı: küp sorularında en fazla 3 kat ve 18 küp, hafıza sorularında en fazla 6 şekil var. Doğru yaptıkça zorlaşır, zorlanınca kolaylaşır. Bu bilgiler yalnızca bu tablette saklanır. Günde 15–20 dakika yeterli; hedef soruları ezberlemek değil, soru türlerine alışmak.</p>
+      <p class="note">Sorular 3. sınıf seviyesine göre ayarlı: küp sorularında en fazla 3 kat ve 18 küp, hafıza sorularında en fazla 6 şekil, ayna sorularında 4×4 desen, katlama sorularında en fazla iki kat var. Doğru yaptıkça zorlaşır, zorlanınca kolaylaşır. Bu bilgiler yalnızca bu tablette saklanır. Günde 15–20 dakika yeterli; hedef soruları ezberlemek değil, soru türlerine alışmak.</p>
       <div class="row"><button class="btn" id="back">Geri dön</button><button class="btn ghost" id="reset" style="color:var(--ink);background:#eadcc0">Sıfırla</button></div>
     </div>
   </section>
@@ -138,6 +144,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:6px 0 0;font-weight:80
 <script>
 {
 const NAME='Yavuz Selim';
+const SPOKEN='Yavuz Sultan Selim Han Hazretleri';   // sesli okurken tam unvan
 const $=id=>document.getElementById(id);
 const COL={kırmızı:'#e8453c',mavi:'#2f6fe0',yeşil:'#2fae5b',sarı:'#f5c22b',mor:'#8a4fd8',turuncu:'#f28a1e'};
 const CN=Object.keys(COL);
@@ -190,6 +197,42 @@ function stairs(R,C,maxH,zero){
   }
   return H;
 }
+// kareli desen: cells = {"r,c": renk}
+const ck=(r,c)=>r+','+c;
+function gsv(R,C,cells,cls=''){
+  const s=24,p=3;let o='';
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++)o+=`<rect x="${p+c*s}" y="${p+r*s}" width="${s}" height="${s}" fill="${cells[ck(r,c)]||'#fff'}" stroke="#c9b48a" stroke-width="1.4"/>`;
+  return`<svg class="${cls}" viewBox="0 0 ${C*s+2*p} ${R*s+2*p}">${o}</svg>`;
+}
+const tf=(cells,fn)=>Object.fromEntries(Object.entries(cells).map(([k,v])=>{const[r,c]=k.split(',').map(Number);return[ck(...fn(r,c)),v]}));
+const ckey=cells=>Object.entries(cells).sort().join('|');
+function polyo(R,C,n){
+  const set=new Set([ck(rnd(R),rnd(C))]);
+  while(set.size<n){const[a,b]=pick([...set]).split(',').map(Number),[dr,dc]=pick([[1,0],[-1,0],[0,1],[0,-1]]),r=a+dr,c=b+dc;if(r>=0&&r<R&&c>=0&&c<C)set.add(ck(r,c))}
+  return[...set];
+}
+// kâğıt: delikler [r,c] listesi
+const hkey=h=>h.map(x=>x.join(',')).sort().join('|');
+const uniqH=h=>{const m=new Map();h.forEach(x=>m.set(x.join(','),x));return[...m.values()]};
+function paper(R,C,holes,folds){
+  const s=24,p=6,W=C*s,H=R*s;
+  let o=`<rect x="${p}" y="${p}" width="${W}" height="${H}" rx="4" fill="#fffdf5" stroke="#b5793d" stroke-width="2"/>`;
+  if(folds.includes('v'))o+=`<line x1="${p+W/2}" y1="${p}" x2="${p+W/2}" y2="${p+H}" stroke="#d9c7a3" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  if(folds.includes('h'))o+=`<line x1="${p}" y1="${p+H/2}" x2="${p+W}" y2="${p+H/2}" stroke="#d9c7a3" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  o+=holes.map(([r,c])=>`<circle cx="${p+c*s+s/2}" cy="${p+r*s+s/2}" r="6.5" fill="#2a2118"/>`).join('');
+  return`<svg viewBox="0 0 ${W+2*p} ${H+2*p}">${o}</svg>`;
+}
+function folded(fr,fc,ax,holes){
+  const s=24,p=24,FR=ax==='v'?fr:2*fr,FC=ax==='h'?fc:2*fc,W=FC*s,H=FR*s,fw=fc*s,fh=fr*s;
+  let o=`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fe0"/></marker></defs>`;
+  o+=`<rect x="${p}" y="${p}" width="${W}" height="${H}" rx="4" fill="rgba(181,121,61,.07)" stroke="#b5793d" stroke-width="1.5" stroke-dasharray="6 5"/>`;
+  o+=`<rect x="${p}" y="${p}" width="${fw}" height="${fh}" rx="4" fill="#fffdf5" stroke="#b5793d" stroke-width="2.5"/>`;
+  o+=holes.map(([r,c])=>`<circle cx="${p+c*s+s/2}" cy="${p+r*s+s/2}" r="6.5" fill="#2a2118"/>`).join('');
+  if(ax!=='h')o+=`<line x1="${p+fw}" y1="${p}" x2="${p+fw}" y2="${p+fh}" stroke="#2f6fe0" stroke-width="3.5" stroke-dasharray="7 5"/><path d="M${p+fw*1.55} ${p-4} Q${p+fw} ${p-22} ${p+fw*.55} ${p-6}" fill="none" stroke="#2f6fe0" stroke-width="3" marker-end="url(#ah)"/>`;
+  if(ax!=='v')o+=`<line x1="${p}" y1="${p+fh}" x2="${p+fw}" y2="${p+fh}" stroke="#2f6fe0" stroke-width="3.5" stroke-dasharray="7 5"/><path d="M${p-4} ${p+fh*1.55} Q${p-22} ${p+fh} ${p-6} ${p+fh*.55}" fill="none" stroke="#2f6fe0" stroke-width="3" marker-end="url(#ah)"/>`;
+  return`<svg viewBox="0 0 ${W+p+8} ${H+p+8}">${o}</svg>`;
+}
+const toArrow='<svg class="to" viewBox="0 0 60 40"><path d="M4 20H48M36 8l14 12-14 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const numOpts=n=>{const s=new Set([n]);for(const d of shuf([-2,-1,1,2,3,-3]))if(s.size<4&&n+d>0)s.add(n+d);const o=shuf([...s]);return{opts:o.map(v=>({html:`<span class="num">${v}</span>`})),ans:o.indexOf(n)}};
 
 const GAMES={
@@ -246,6 +289,43 @@ const GAMES={
       const grid=fn=>`<div class="grid" style="grid-template-columns:repeat(${C},auto)">${items.map(fn).join('')}</div>`;
       const pool=[...items,...CN.map(c=>({t:ans.t,c})),...SH.map(s=>({t:s,c:ans.c}))];
       return{memo:{ms,show:grid(s=>`<div class="cell">${svg(s)}</div>`),hide:grid((s,i)=>i===t?'<div class="cell q">?</div>':'<div class="cell blank"></div>')},...withOpts(ans,pool)};
+    }},
+  mirror:{name:'Ayna görüntüsü',desc:'Şekil aynada nasıl görünür? Doğrusunu seç.',
+    say:'Bu şekil aynada nasıl görünür?',
+    gen(l){
+      const N=l===1?3:4,n=[4,6,7][l-1],[c1,c2]=take(Object.values(COL),2);
+      const list=polyo(N,N,n),orig={};
+      list.forEach((k,i)=>orig[k]=l===3&&(i%2||i===0)?c2:c1);
+      const M=N-1,ans=tf(orig,(r,c)=>[r,M-c]);
+      if(ckey(ans)===ckey(orig))return this.gen(l);                          // simetrik şekil olmasın
+      const near=()=>{const e=Object.entries(ans),i=rnd(e.length),[r,c]=e[i][0].split(',').map(Number),cand=[[r+1,c],[r-1,c],[r,c+1],[r,c-1]].filter(([a,b])=>a>=0&&a<N&&b>=0&&b<N&&!ans[ck(a,b)]);if(!cand.length)return null;const o={...ans};delete o[e[i][0]];o[ck(...pick(cand))]=e[i][1];return o};
+      const cands=[orig,tf(orig,(r,c)=>[M-r,c]),tf(orig,(r,c)=>[M-r,M-c]),near(),near()];
+      if(l===3)cands.unshift(Object.fromEntries(Object.entries(ans).map(([k,v])=>[k,v===c1?c2:c1])));
+      const seen=new Set([ckey(ans)]),ds=[];
+      for(const d of cands)if(d&&ds.length<3&&!seen.has(ckey(d))){seen.add(ckey(d));ds.push(d)}
+      if(ds.length<3)return this.gen(l);
+      const o=shuf([ans,...ds]);
+      return{stem:`<div class="mir"><div class="big">${gsv(N,N,orig)}</div><div class="mline"></div><div class="big q">?</div></div>`,opts:o.map(x=>({html:gsv(N,N,x)})),ans:o.indexOf(ans)};
+    }},
+  fold:{name:'Kâğıt katlama',desc:'Katlanıp delinen kâğıt açılınca nasıl olur?',
+    say:'Kâğıt katlandı ve delindi. Açınca nasıl görünür?',
+    gen(l){
+      const ax=l===1?'v':l===2?pick(['v','h']):'b';
+      const fr=ax==='h'||ax==='b'?2:3,fc=ax==='v'||ax==='b'?2:3,nh=l===1?1:l===2?2:1+rnd(2);
+      const FR=ax==='v'?fr:2*fr,FC=ax==='h'?fc:2*fc;
+      const holes=take([...Array(fr*fc)].map((_,i)=>[Math.floor(i/fc),i%fc]),nh);
+      const mv=([r,c])=>[r,2*fc-1-c],mh=([r,c])=>[2*fr-1-r,c];
+      const open=h=>uniqH(ax==='v'?[...h,...h.map(mv)]:ax==='h'?[...h,...h.map(mh)]:[...h,...h.map(mv),...h.map(mh),...h.map(x=>mh(mv(x)))]);
+      const shift=h=>uniqH(ax==='v'?[...h,...h.map(([r,c])=>[r,c+fc])]:ax==='h'?[...h,...h.map(([r,c])=>[r+fr,c])]:[...h,...h.map(([r,c])=>[r,c+fc]),...h.map(([r,c])=>[r+fr,c]),...h.map(([r,c])=>[r+fr,c+fc])]);
+      const ans=open(holes),folds=ax==='b'?['v','h']:[ax];
+      const empty=[...Array(FR*FC)].map((_,i)=>[Math.floor(i/FC),i%FC]).filter(x=>!ans.some(y=>y[0]===x[0]&&y[1]===x[1]));
+      const cands=[shift(holes),holes,ans.slice(0,-1),[...ans,pick(empty)],
+        ax==='v'?uniqH([...holes,...holes.map(([r,c])=>[FR-1-r,c])]):ax==='h'?uniqH([...holes,...holes.map(([r,c])=>[r,FC-1-c])]):open(holes.map(([r,c])=>[r,(c+1)%fc]))];
+      const seen=new Set([hkey(ans)]),ds=[];
+      for(const d of cands)if(d.length&&ds.length<3&&!seen.has(hkey(d))){seen.add(hkey(d));ds.push(d)}
+      if(ds.length<3)return this.gen(l);
+      const o=shuf([ans,...ds]);
+      return{stem:`<div class="mir"><div class="big">${folded(fr,fc,ax,holes)}</div>${toArrow}<div class="big q">?</div></div>`,opts:o.map(h=>({html:paper(FR,FC,h,folds)})),ans:o.indexOf(ans)};
     }}
 };
 
@@ -263,7 +343,7 @@ const nextBadge=s=>BADGES.find(b=>b[0]>s);
 
 let lastSpeech='';
 function say(t,speak=true){$('say').textContent=t;lastSpeech=t;if(speak)talk(t)}
-function talk(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=.95;u.pitch=1.15;const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('tr'));if(v)u.voice=v;s.speak(u)}catch(e){}}
+function talk(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.split(NAME).join(SPOKEN));u.lang='tr-TR';u.rate=.95;u.pitch=1.15;const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('tr'));if(v)u.voice=v;s.speak(u)}catch(e){}}
 let ac;function beep(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+i*.12;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.25);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+.3)})}catch(e){}}
 
 function show(id){for(const s of['home','game','result','parent'])$(s).classList.toggle('hidden',s!==id)}
@@ -275,6 +355,8 @@ const prev={
   mat:[{t:'üçgen',c:'yeşil'},{t:'üçgen',c:'mor'},{t:'elmas',c:'yeşil'}].map(svg).join(''),
   cube:cubes([[2,1],[1,1]],'cb'),
   mem:svg({t:'kalp',c:'mor'})+svg({t:'kare',c:'turuncu'})+'<div class="mini">?</div>',
+  mirror:gsv(3,3,{'0,0':'#2f6fe0','1,0':'#2f6fe0','1,1':'#2f6fe0','2,0':'#2f6fe0'})+'<svg viewBox="0 0 10 100" style="width:8px"><rect width="10" height="100" rx="5" fill="#4aa3e8"/></svg>'+gsv(3,3,{'0,2':'#2f6fe0','1,2':'#2f6fe0','1,1':'#2f6fe0','2,2':'#2f6fe0'}),
+  fold:folded(3,2,'v',[[1,0]])+'<div class="mini">?</div>',
   mix:[{t:'kalp',c:'kırmızı'},{t:'ok',c:'mavi',r:90},{t:'elmas',c:'turuncu'}].map(svg).join('')
 };
 const lvName=['','Kolay','Orta','Zor'];
@@ -291,7 +373,7 @@ function home(){
   const b=badgeOf(st.stars),nb=nextBadge(st.stars);
   $('badge').innerHTML=`${starSvg(1)}<span>${b[1]} · ${st.stars} yıldız</span>${nb?`<small>${nb[0]-st.stars} yıldız sonra: ${nb[1]}</small>`:''}`;
   $('cards').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="card" data-k="${k}"><div class="pv">${prev[k]}</div><b>${g.name}</b><span>${g.desc}</span><div class="lv">Seviye: ${lvName[st[k].lv]}</div></button>`).join('')+
-  `<button class="card mix" data-k="mix"><div class="pv">${prev.mix}</div><b>Karışık macera</b><span>Beş oyundan karışık sorular.</span></button>`;
+  `<button class="card mix" data-k="mix"><div class="pv">${prev.mix}</div><b>Karışık macera</b><span>Yedi oyundan karışık sorular.</span></button>`;
 }
 
 function start(k){stopTimers();G={k,i:0,res:[],lock:false};show('game');next()}
@@ -323,7 +405,7 @@ function answer(i){
   save();G.res[G.i]=ok;beep(ok);
   btns.forEach((b,j)=>b.classList.add(j===q.ans?'good':j===i?'bad':'dim'));
   const streak=G.res.slice(-3).length===3&&G.res.slice(-3).every(Boolean);
-  say(ok?(streak?`Üst üste üç doğru! Harikasın ${NAME}!`:pick(['Harika!',`Süpersin ${NAME}!`,'Aferin, doğru!',`Bravo ${NAME}!`,'Tam isabet!','Çok iyi!'])):`Olsun ${NAME}, doğrusu yeşil olan. Bir sonrakinde yaparsın!`);
+  say(ok?(streak?`Üst üste üç doğru! Harikasın ${NAME}!`:pick(['Harika!',`Süpersin ${NAME}!`,'Aferin, doğru!',`Bravo ${NAME}!`,'Tam isabet!','Maşallah Hünkârım!','Fetih gibi cevap!','Çok iyi!'])):`Olsun ${NAME}, doğrusu yeşil olan. Bir sonrakinde yaparsın!`);
   $('owl').style.transform=ok?'translateY(-8px) rotate(-6deg)':'rotate(6deg)';
   G.timer=setTimeout(()=>{$('owl').style.transform='';G.i++;next()},ok?1200:2400);
 }
