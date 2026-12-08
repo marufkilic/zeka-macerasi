@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yavuz Selim'in Zekâ Macerası</title>
-<meta name="claude:search" content="Çocuklar için tablette oynanan, okuma gerektirmeyen görsel zekâ oyunları: sıradaki şekli bulma, farklı olanı bulma, eksik kareyi tamamlama, küp sayma, görsel hafıza, ayna görüntüsü ve kâğıt katlama. Bir baykuş maskotu eşliğinde kolaydan zora giden sorular, yıldızlar, rozetler ve ebeveyn için ilerleme ekranı var. BİLSEM tarama sınavındaki soru türlerine benzeyen bir alıştırma oyunu.">
+<meta name="claude:search" content="Çocuklar için tablette oynanan, okuma gerektirmeyen görsel zekâ oyunları: sıradaki şekli bulma, farklı olanı bulma, eksik kareyi tamamlama, küp sayma, görsel hafıza, ayna görüntüsü, kâğıt katlama ve sayılarla düşünme; ayrıca süreli deneme sınavı. Bir baykuş maskotu eşliğinde kolaydan zora giden sorular, yıldızlar, rozetler ve ebeveyn için ilerleme ekranı var. BİLSEM tarama sınavındaki soru türlerine benzeyen bir alıştırma oyunu.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -77,6 +77,22 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:6px 0 0;font-weight:80
 .opt.good{background:#c9f2d5;box-shadow:0 7px 0 var(--ok),0 0 0 5px var(--ok)}
 .opt.bad{background:#ffd3cf;box-shadow:0 7px 0 var(--bad);animation:shake .4s}
 .opt.dim{opacity:.45}
+.opt.picked{box-shadow:0 7px 0 var(--wood),0 0 0 6px #2f6fe0}
+.bar i.d{background:#9cc3f5}
+.eq{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,10px);font-size:clamp(28px,5vw,44px);font-weight:800;flex-wrap:wrap}
+.eq .ei svg{width:clamp(36px,6vw,56px);height:clamp(36px,6vw,56px);display:block}
+.qm{background:#fff1b8;color:#b5793d;border-radius:12px;padding:0 14px;box-shadow:inset 0 0 0 3px #e2b84c}
+.eq .tn{font-size:clamp(18px,2.6vw,24px);opacity:.75}
+.scales{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.scale{width:clamp(240px,36vw,360px);height:auto}
+.cell .num{font-size:clamp(26px,4.6vw,44px)}
+.card.exam{background:#2f6fe0;color:#fff;box-shadow:0 8px 0 #1d4aa3}
+.card.exam span{opacity:.9}
+.clock{font-weight:800;font-size:22px;background:rgba(0,0,0,.25);border-radius:999px;padding:6px 16px;white-space:nowrap}
+.rules{margin:0;padding-left:1.2em;font-size:19px}
+.bk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 20px;text-align:left;width:min(100%,720px)}
+.bk div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e6d6b4;padding:4px 0}
+table.ex{width:100%;border-collapse:collapse;font-size:16px}table.ex td,table.ex th{padding:6px 8px;border-bottom:1px solid #e6d6b4;text-align:left}table.ex td:nth-child(n+2),table.ex th:nth-child(n+2){text-align:right;white-space:nowrap}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
 .pop{animation:pop .35s ease-out}
@@ -118,9 +134,23 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:6px 0 0;font-weight:80
   </section>
 
   <section id="game" class="hidden">
-    <div class="row" style="align-items:center"><button class="icon" id="quit" aria-label="Ana ekrana dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bar" id="bar"></div></div>
+    <div class="row" style="align-items:center"><button class="icon" id="quit" aria-label="Ana ekrana dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="bar" id="bar"></div><span class="clock hidden" id="clock"></span></div>
     <div class="boardw" id="stem" style="margin-top:14px"></div>
     <div class="opts" id="opts" style="margin-top:22px"></div>
+  </section>
+
+  <section id="intro" class="hidden">
+    <h1>Deneme sınavı</h1>
+    <div class="panel" style="margin-top:14px">
+      <ul class="rules">
+        <li>24 soru var, 8 farklı türden karışık.</li>
+        <li>20 dakika süren var. Süre sağ üstte görünür.</li>
+        <li>Sorular orta seviyede başlar, sonra zorlaşır.</li>
+        <li>Cevabın doğru mu yanlış mı, sınav bitince öğrenirsin.</li>
+        <li>Acele etme, her soruyu dikkatle incele.</li>
+      </ul>
+      <div class="row"><button class="btn" id="examGo">Sınavı başlat</button><button class="btn ghost" id="examBack" style="color:var(--ink);background:#eadcc0">Geri dön</button></div>
+    </div>
   </section>
 
   <section id="result" class="hidden res">
@@ -128,6 +158,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:6px 0 0;font-weight:80
     <h1 id="resT"></h1>
     <p class="sub" id="resS"></p>
     <div class="newb hidden" id="newb"></div>
+    <div class="panel bk hidden" id="bk"></div>
     <div class="row" style="justify-content:center"><button class="btn" id="again">Tekrar oyna</button><button class="btn ghost" id="home2">Ana ekran</button></div>
   </section>
 
@@ -135,7 +166,8 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:6px 0 0;font-weight:80
     <h1>Ebeveyn ekranı</h1>
     <div class="panel" style="margin-top:14px">
       <div id="stats"></div>
-      <p class="note">Sorular 3. sınıf seviyesine göre ayarlı: küp sorularında en fazla 3 kat ve 18 küp, hafıza sorularında en fazla 6 şekil, ayna sorularında 4×4 desen, katlama sorularında en fazla iki kat var. Doğru yaptıkça zorlaşır, zorlanınca kolaylaşır. Bu bilgiler yalnızca bu tablette saklanır. Günde 15–20 dakika yeterli; hedef soruları ezberlemek değil, soru türlerine alışmak.</p>
+      <div id="exams"></div>
+      <p class="note">Sorular 3. sınıf seviyesine göre ayarlı: küp sorularında en fazla 3 kat ve 18 küp, hafıza sorularında en fazla 6 şekil, ayna sorularında 4×4 desen, katlama sorularında en fazla iki kat, sayı sorularında 3. sınıf düzeyinde toplama ve çarpma var. Doğru yaptıkça zorlaşır, zorlanınca kolaylaşır. Bu bilgiler yalnızca bu tablette saklanır. Günde 15–20 dakika yeterli; hedef soruları ezberlemek değil, soru türlerine alışmak.</p>
       <div class="row"><button class="btn" id="back">Geri dön</button><button class="btn ghost" id="reset" style="color:var(--ink);background:#eadcc0">Sıfırla</button></div>
     </div>
   </section>
@@ -233,6 +265,16 @@ function folded(fr,fc,ax,holes){
   return`<svg viewBox="0 0 ${W+p+8} ${H+p+8}">${o}</svg>`;
 }
 const toArrow='<svg class="to" viewBox="0 0 60 40"><path d="M4 20H48M36 8l14 12-14 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const eq=(...ps)=>`<div class="eq">${ps.map(x=>typeof x==='string'?(x.startsWith('<')?x:`<span>${x}</span>`):`<span class="ei">${svg(x)}</span>`).join('')}</div>`;
+function scaleSvg(L,R){
+  const item=(s,x,y)=>`<svg x="${x}" y="${y}" width="30" height="30" viewBox="0 0 100 100"><g fill="${COL[s.c]}" stroke="rgba(0,0,0,.2)" stroke-width="4">${P[s.t]}</g></svg>`;
+  const pan=(a,cx)=>a.map((s,i)=>{const row=Math.floor(i/4),inRow=Math.min(4,a.length-row*4);return item(s,cx-inRow*16+(i%4)*32,97-row*30)}).join('');
+  return`<svg class="scale" viewBox="0 0 340 170"><rect x="164" y="40" width="12" height="112" rx="4" fill="#8a5a33"/><path d="M120 164h100l-18-14h-64z" fill="#6b4423"/>`+
+   `<path d="M80 44L44 128M80 44L116 128M260 44L224 128M260 44L296 128" stroke="#8a5a33" stroke-width="2"/>`+
+   `<rect x="30" y="34" width="280" height="10" rx="5" fill="#b5793d"/><circle cx="170" cy="39" r="9" fill="#ffd54a"/>`+
+   `<path d="M34 128h92q-6 16-46 16t-46-16z" fill="#d9a35a"/><path d="M214 128h92q-6 16-46 16t-46-16z" fill="#d9a35a"/>${pan(L,80)}${pan(R,260)}</svg>`;
+}
+const QM='<b class="qm">?</b>';
 const numOpts=n=>{const s=new Set([n]);for(const d of shuf([-2,-1,1,2,3,-3]))if(s.size<4&&n+d>0)s.add(n+d);const o=shuf([...s]);return{opts:o.map(v=>({html:`<span class="num">${v}</span>`})),ans:o.indexOf(n)}};
 
 const GAMES={
@@ -326,6 +368,39 @@ const GAMES={
       if(ds.length<3)return this.gen(l);
       const o=shuf([ans,...ds]);
       return{stem:`<div class="mir"><div class="big">${folded(fr,fc,ax,holes)}</div>${toArrow}<div class="big q">?</div></div>`,opts:o.map(h=>({html:paper(FR,FC,h,folds)})),ans:o.indexOf(ans)};
+    }},
+  num:{name:'Sayılarla düşün',desc:'Sayı dizileri, şekil bilmeceleri ve teraziler.',
+    say:'Soru işaretine hangi sayı gelir?',
+    gen(l){
+      const type=pick(['seq','eq','bal']);
+      if(type==='seq'){
+        let a;const r5=[0,1,2,3,4,5];
+        if(l===1){const s=1+rnd(10),d=2+rnd(4);a=r5.slice(0,5).map(i=>s+i*d)}                       // +d
+        else if(l===2){const t=rnd(3);
+          if(t===0){const s=1+rnd(3);a=r5.slice(0,5).map(i=>s*2**i)}                                  // ikişer katı
+          else if(t===1){a=[1+rnd(5)];for(let i=1;i<5;i++)a.push(a[i-1]+i)}                          // +1,+2,+3,+4
+          else{const d=3+rnd(5),s=d*5+rnd(10);a=r5.slice(0,5).map(i=>s-i*d)}}                         // geriye doğru
+        else{const t=rnd(3);
+          if(t===0){a=[1+rnd(5)];for(let i=1;i<6;i++)a.push(a[i-1]+2*i-1)}                           // +1,+3,+5,+7
+          else if(t===1){const u=3+rnd(3),v=1+rnd(2);a=[5+rnd(10)];for(let i=1;i<6;i++)a.push(a[i-1]+(i%2?u:-v))} // ileri-geri
+          else{a=[1+rnd(2),2+rnd(2)];for(let i=2;i<6;i++)a.push(a[i-1]+a[i-2])}}                     // önceki ikisinin toplamı
+        const n=a.pop();
+        return{stem:`<div class="seq">${a.map(x=>`<div class="cell"><span class="num">${x}</span></div>`).join('')}<div class="cell q">?</div></div>`,say:'Sayıların kuralını bul. Soru işaretine hangi sayı gelir?',...numOpts(n)};
+      }
+      if(type==='eq'){
+        const[A,B,C]=take(SH,3).map((t,i)=>({t,c:CN[i*2+rnd(2)]}));
+        const a=2+rnd(l===1?5:7),b=1+rnd(8),c=1+rnd(8);let rows,n;
+        if(l===1){const k=2+rnd(2);rows=[eq(...[...Array(k)].flatMap((_,i)=>i?['+',A]:[A]),'=',String(k*a)),eq(A,'=',QM)];n=a}
+        else if(l===2){rows=[eq(A,'+',A,'=',String(2*a)),eq(A,'+',B,'=',String(a+b)),eq(B,'=',QM)];n=b}
+        else{rows=[eq(A,'+',A,'+',A,'=',String(3*a)),eq(A,'+',B,'=',String(a+b)),eq(B,'+',C,'=',String(b+c)),eq(C,'=',QM)];n=c}
+        return{stem:`<div class="stack">${rows.join('')}</div>`,say:'Her şeklin bir sayı değeri var. Soru işaretine hangi sayı gelir?',...numOpts(n)};
+      }
+      const[A,B,C]=take(SH,3).map((t,i)=>({t,c:CN[i*2]}));
+      const k=2+rnd(2),j=2+rnd(l===3?2:1);let sc,ask,n;
+      if(l===1){const m=2+rnd(2);sc=[scaleSvg([A],Array(k).fill(B))];ask=eq(...Array(m).fill(A),'=',QM,'<span class="tn">tane</span>',B);n=m*k}
+      else if(l===2){sc=[scaleSvg([A],Array(k).fill(B)),scaleSvg([B],Array(j).fill(C))];ask=eq(A,'=',QM,'<span class="tn">tane</span>',C);n=k*j}
+      else{sc=[scaleSvg([A],Array(k).fill(B)),scaleSvg([B],Array(j).fill(C))];ask=eq(A,A,'=',QM,'<span class="tn">tane</span>',C);n=2*k*j}
+      return{stem:`<div class="stack"><div class="scales">${sc.join('')}</div>${ask}</div>`,say:'Teraziler dengede. Soru işaretine kaç tane gelmeli?',...numOpts(n)};
     }}
 };
 
@@ -346,7 +421,7 @@ function say(t,speak=true){$('say').textContent=t;lastSpeech=t;if(speak)talk(t)}
 function talk(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.split(NAME).join(SPOKEN));u.lang='tr-TR';u.rate=.95;u.pitch=1.15;const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('tr'));if(v)u.voice=v;s.speak(u)}catch(e){}}
 let ac;function beep(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+i*.12;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.25);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+.3)})}catch(e){}}
 
-function show(id){for(const s of['home','game','result','parent'])$(s).classList.toggle('hidden',s!==id)}
+function show(id){for(const s of['home','game','result','parent','intro'])$(s).classList.toggle('hidden',s!==id)}
 const starSvg=f=>`<svg viewBox="0 0 100 100"><path d="${STAR}" fill="${f?'#ffd54a':'rgba(255,255,255,.18)'}" stroke="${f?'#c99a12':'none'}" stroke-width="3"/></svg>`;
 
 const prev={
@@ -357,32 +432,50 @@ const prev={
   mem:svg({t:'kalp',c:'mor'})+svg({t:'kare',c:'turuncu'})+'<div class="mini">?</div>',
   mirror:gsv(3,3,{'0,0':'#2f6fe0','1,0':'#2f6fe0','1,1':'#2f6fe0','2,0':'#2f6fe0'})+'<svg viewBox="0 0 10 100" style="width:8px"><rect width="10" height="100" rx="5" fill="#4aa3e8"/></svg>'+gsv(3,3,{'0,2':'#2f6fe0','1,2':'#2f6fe0','1,1':'#2f6fe0','2,2':'#2f6fe0'}),
   fold:folded(3,2,'v',[[1,0]])+'<div class="mini">?</div>',
-  mix:[{t:'kalp',c:'kırmızı'},{t:'ok',c:'mavi',r:90},{t:'elmas',c:'turuncu'}].map(svg).join('')
+  num:'<div class="mini" style="background:#fff;color:var(--ink)">2</div><div class="mini" style="background:#fff;color:var(--ink)">4</div><div class="mini">?</div>',
+  mix:[{t:'kalp',c:'kırmızı'},{t:'ok',c:'mavi',r:90},{t:'elmas',c:'turuncu'}].map(svg).join(''),
+  exam:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="38" fill="#fff"/><circle cx="50" cy="54" r="38" fill="none" stroke="#ffd54a" stroke-width="8"/><rect x="42" y="4" width="16" height="10" rx="3" fill="#ffd54a"/><path d="M50 54V30M50 54l16 10" stroke="#1d4aa3" stroke-width="7" stroke-linecap="round"/></svg>'
 };
 const lvName=['','Kolay','Orta','Zor'];
+const EXAM_N=24,EXAM_MS=20*60000;
+st.exams=st.exams||[];
 
 function greet(){
   if(first)return`Seni bekliyordum ${NAME}! Ben Bilge Baykuş. Birlikte bilmece çözelim mi?`;
   const h=new Date().getHours();
   return`${h<12?'Günaydın':h<18?'Merhaba':'İyi akşamlar'} ${NAME}! Bugün hangi bilmeceyi çözelim?`;
 }
-let G={};
-function stopTimers(){clearTimeout(G.timer);try{speechSynthesis.cancel()}catch(e){}}
+let G={},quitArmed=false;
+function stopTimers(){clearTimeout(G.timer);clearInterval(G.clock);try{speechSynthesis.cancel()}catch(e){}}
 function home(){
   stopTimers();show('home');say(greet(),false);
   const b=badgeOf(st.stars),nb=nextBadge(st.stars);
   $('badge').innerHTML=`${starSvg(1)}<span>${b[1]} · ${st.stars} yıldız</span>${nb?`<small>${nb[0]-st.stars} yıldız sonra: ${nb[1]}</small>`:''}`;
-  $('cards').innerHTML=Object.entries(GAMES).map(([k,g])=>`<button class="card" data-k="${k}"><div class="pv">${prev[k]}</div><b>${g.name}</b><span>${g.desc}</span><div class="lv">Seviye: ${lvName[st[k].lv]}</div></button>`).join('')+
-  `<button class="card mix" data-k="mix"><div class="pv">${prev.mix}</div><b>Karışık macera</b><span>Yedi oyundan karışık sorular.</span></button>`;
+  $('cards').innerHTML=`<button class="card exam" data-k="exam"><div class="pv">${prev.exam}</div><b>Deneme sınavı</b><span>24 soru, 20 dakika. Gerçek sınav gibi.</span>${st.exams[0]?`<div class="lv" style="color:#ffe9a0">Son deneme: ${st.exams[0].c}/${st.exams[0].n}</div>`:''}</button>`+
+  Object.entries(GAMES).map(([k,g])=>`<button class="card" data-k="${k}"><div class="pv">${prev[k]}</div><b>${g.name}</b><span>${g.desc}</span><div class="lv">Seviye: ${lvName[st[k].lv]}</div></button>`).join('')+
+  `<button class="card mix" data-k="mix"><div class="pv">${prev.mix}</div><b>Karışık macera</b><span>Sekiz oyundan karışık sorular.</span></button>`;
 }
 
-function start(k){stopTimers();G={k,i:0,res:[],lock:false};show('game');next()}
+function start(k){stopTimers();G={k,n:8,i:0,res:[],lock:false};$('clock').classList.add('hidden');show('game');next()}
+function intro(){stopTimers();show('intro');say(`Deneme sınavına hazır mısın ${NAME}? 24 soru var, 20 dakika süren var. Cevapları sınav bitince öğreneceksin.`)}
+function startExam(){
+  stopTimers();const kinds=Object.keys(GAMES);let plan=[];
+  while(plan.length<EXAM_N)plan.push(...shuf(kinds));
+  plan=plan.slice(0,EXAM_N).map((k,i)=>({k,l:i<8?2:3}));
+  G={k:'exam',exam:true,plan,n:EXAM_N,i:0,res:[],lock:false,t0:Date.now()};
+  $('clock').classList.remove('hidden');show('game');tick();G.clock=setInterval(tick,1000);next();
+}
+function tick(){
+  const rem=Math.max(0,EXAM_MS-(Date.now()-G.t0)),m=Math.floor(rem/60000),s=Math.floor(rem/1000)%60;
+  $('clock').textContent=`${m}:${String(s).padStart(2,'0')}`;
+  if(rem<=0&&G.exam)finishExam(true);
+}
 function next(){
-  if(G.i>=8)return finish();
-  const k=G.k==='mix'?pick(Object.keys(GAMES)):G.k,g=GAMES[k],q=g.gen(st[k].lv);
-  G.q={...q,kind:k};G.lock=false;
-  $('bar').innerHTML=[...Array(8)].map((_,i)=>`<i class="${G.res[i]===true?'c':G.res[i]===false?'w':i===G.i?'n':''}"></i>`).join('');
-  const stem=q.stem||(q.memo&&q.memo.show);
+  if(G.i>=G.n)return G.exam?finishExam(false):finish();
+  const k=G.exam?G.plan[G.i].k:G.k==='mix'?pick(Object.keys(GAMES)):G.k,g=GAMES[k],q=g.gen(G.exam?G.plan[G.i].l:st[k].lv);
+  G.q={...q,kind:k};G.lock=false;quitArmed=false;
+  $('bar').innerHTML=[...Array(G.n)].map((_,i)=>`<i class="${G.res[i]===undefined?(i===G.i?'n':''):G.exam?'d':G.res[i]?'c':'w'}"></i>`).join('');
+  const stem=q.stem||(q.memo&&q.memo.show),ask=q.say||g.say;
   $('stem').classList.toggle('hidden',!stem);
   $('opts').className='opts'+(q.opts.length===5?' five':'');
   $('opts').innerHTML=q.opts.map((s,i)=>`<button class="opt pop" data-i="${i}" aria-label="Şık ${i+1}">${svg(s)}</button>`).join('');
@@ -390,51 +483,77 @@ function next(){
     G.lock=true;$('opts').classList.add('wait');
     $('stem').innerHTML=`<div class="stack pop">${q.memo.show}<div class="tbar"><i id="tb"></i></div></div>`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const tb=$('tb');if(tb){tb.style.transitionDuration=q.memo.ms+'ms';tb.style.width='0%'}}));
-    say(`Aklında tut ${NAME}! Şekillere iyi bak.`);
-    G.timer=setTimeout(()=>{$('stem').innerHTML=`<div class="pop">${q.memo.hide}</div>`;$('opts').classList.remove('wait');G.lock=false;say(g.say)},q.memo.ms);
+    say(G.exam?'Aklında tut! Şekillere iyi bak.':`Aklında tut ${NAME}! Şekillere iyi bak.`);
+    G.timer=setTimeout(()=>{$('stem').innerHTML=`<div class="pop">${q.memo.hide}</div>`;$('opts').classList.remove('wait');G.lock=false;say(ask)},q.memo.ms);
     return;
   }
   if(stem)$('stem').innerHTML=`<div class="pop">${stem}</div>`;
-  say(G.i===0?`Hadi ${NAME}! ${g.say}`:g.say);
+  say(G.i===0?(G.exam?`Sınav başladı. Başarılar ${NAME}! ${ask}`:`Hadi ${NAME}! ${ask}`):ask);
 }
 function answer(i){
   if(G.lock)return;G.lock=true;
-  const q=G.q,s=st[q.kind],ok=i===q.ans,btns=[...$('opts').children];
+  const q=G.q,ok=i===q.ans,btns=[...$('opts').children];
+  G.res[G.i]=ok;
+  if(G.exam){                                     // sınavda doğru/yanlış gösterilmez
+    btns[i].classList.add('picked');try{speechSynthesis.cancel()}catch(e){}
+    G.timer=setTimeout(()=>{G.i++;next()},450);return;
+  }
+  const s=st[q.kind];
   s.t++;if(ok){s.c++;s.run=Math.max(1,s.run+1);if(s.run>=2&&s.lv<3){s.lv++;s.run=0}}
   else{s.run=Math.min(-1,s.run-1);if(s.run<=-2&&s.lv>1){s.lv--;s.run=0}}
-  save();G.res[G.i]=ok;beep(ok);
+  save();beep(ok);
   btns.forEach((b,j)=>b.classList.add(j===q.ans?'good':j===i?'bad':'dim'));
   const streak=G.res.slice(-3).length===3&&G.res.slice(-3).every(Boolean);
   say(ok?(streak?`Üst üste üç doğru! Harikasın ${NAME}!`:pick(['Harika!',`Süpersin ${NAME}!`,'Aferin, doğru!',`Bravo ${NAME}!`,'Tam isabet!','Maşallah Hünkârım!','Fetih gibi cevap!','Çok iyi!'])):`Olsun ${NAME}, doğrusu yeşil olan. Bir sonrakinde yaparsın!`);
   $('owl').style.transform=ok?'translateY(-8px) rotate(-6deg)':'rotate(6deg)';
   G.timer=setTimeout(()=>{$('owl').style.transform='';G.i++;next()},ok?1200:2400);
 }
-function finish(){
-  const c=G.res.filter(Boolean).length,n=c>=7?3:c>=5?2:c>=2?1:0;
-  const before=badgeOf(st.stars);st.stars+=n;save();const after=badgeOf(st.stars);
+function giveStars(n){const before=badgeOf(st.stars);st.stars+=n;save();const after=badgeOf(st.stars);
   $('stars').innerHTML=[0,1,2].map(i=>starSvg(i<n)).join('');
+  const nb=after!==before;$('newb').classList.toggle('hidden',!nb);$('newb').textContent=nb?`Yeni rozet: ${after[1]}!`:'';return nb?after[1]:''}
+function finish(){
+  const c=G.res.filter(Boolean).length,n=c>=7?3:c>=5?2:c>=2?1:0,nb=giveStars(n);
+  $('bk').classList.add('hidden');
   $('resT').textContent=n===3?`Muhteşem ${NAME}!`:n===2?`Çok güzel ${NAME}!`:n===1?`İyi gidiyorsun ${NAME}!`:`Hadi bir daha deneyelim ${NAME}!`;
   $('resS').textContent=`8 sorudan ${c} tanesini doğru bildin. Toplam ${st.stars} yıldızın var.`;
-  const nb=after!==before;$('newb').classList.toggle('hidden',!nb);$('newb').textContent=nb?`Yeni rozet: ${after[1]}!`:'';
-  show('result');say($('resT').textContent+' '+(nb?`Yeni rozet kazandın: ${after[1]}!`:$('resS').textContent));
+  show('result');say($('resT').textContent+' '+(nb?`Yeni rozet kazandın: ${nb}!`:$('resS').textContent));
+}
+function finishExam(timeout){
+  if(!G.exam||G.done)return;G.done=true;stopTimers();$('clock').classList.add('hidden');
+  const c=G.res.filter(Boolean).length,secs=Math.round((Date.now()-G.t0)/1000),n=c>=20?3:c>=15?2:c>=8?1:0;
+  const by={};G.plan.forEach((p,i)=>{const b=by[p.k]=by[p.k]||{c:0,t:0};b.t++;if(G.res[i])b.c++});
+  st.exams.unshift({d:new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),c,n:EXAM_N,s:secs,by});
+  st.exams=st.exams.slice(0,30);const nb=giveStars(n);
+  const mm=Math.floor(secs/60),ss=secs%60;
+  $('resT').textContent=c>=20?`Muhteşem bir sınav ${NAME}!`:c>=15?`Çok iyi bir sınav ${NAME}!`:c>=8?`Güzel çalıştın ${NAME}!`:`Her deneme seni güçlendirir ${NAME}!`;
+  $('resS').textContent=`${timeout?'Süre doldu. ':''}${EXAM_N} sorudan ${c} tanesini doğru bildin. Süren: ${mm} dakika ${ss} saniye.`;
+  $('bk').innerHTML=Object.entries(by).map(([k,b])=>`<div><span>${GAMES[k].name}</span><b>${b.c} / ${b.t}</b></div>`).join('');
+  $('bk').classList.remove('hidden');
+  show('result');say($('resT').textContent+' '+$('resS').textContent+(nb?` Yeni rozet kazandın: ${nb}!`:''));
 }
 function parent(){
   stopTimers();show('parent');say('Burası anne ve baba için.',false);
   $('stats').innerHTML=Object.entries(GAMES).map(([k,g])=>{const s=st[k],p=s.t?Math.round(100*s.c/s.t):0;
     return`<div class="stat" style="margin-bottom:12px"><b>${g.name}</b><div class="meter"><i style="width:${p}%"></i></div><em>%${p} · ${s.t} soru</em><span class="note" style="grid-column:1/-1;margin-top:-6px">Şu anki seviye: ${lvName[s.lv]}${s.t>=6&&p<60?' — bu türde biraz daha pratik iyi gelir.':''}</span></div>`}).join('')+
     `<p style="margin:0;font-weight:700">Toplam yıldız: ${st.stars} · Rozet: ${badgeOf(st.stars)[1]}</p>`;
+  const weak=e=>Object.entries(e.by||{}).filter(([,b])=>b.c<b.t-1).map(([k])=>GAMES[k]?.name).filter(Boolean).join(', ')||'—';
+  $('exams').innerHTML=`<h3 style="margin:8px 0 4px">Deneme sınavları</h3>`+(st.exams.length?`<div class="scroll"><table class="ex"><thead><tr><th>Tarih</th><th>Doğru</th><th>Süre</th><th>Zorlandığı</th></tr></thead><tbody>${st.exams.map(e=>`<tr><td>${e.d}</td><td>${e.c} / ${e.n}</td><td>${Math.floor(e.s/60)} dk ${e.s%60} sn</td><td style="white-space:normal">${weak(e)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Henüz deneme sınavı yapılmadı.</p>');
 }
 
-$('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b){first=false;start(b.dataset.k)}});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;first=false;b.dataset.k==='exam'?intro():start(b.dataset.k)});
 $('opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.i)});
 $('spk').addEventListener('click',()=>talk(lastSpeech));
-$('quit').addEventListener('click',home);
-$('again').addEventListener('click',()=>start(G.k));
+$('quit').addEventListener('click',()=>{
+  if(G.exam&&!G.done&&!quitArmed){quitArmed=true;say('Sınavdan çıkmak istiyorsan geri tuşuna bir daha dokun.',false);return}
+  home()});
+$('again').addEventListener('click',()=>G.k==='exam'?intro():start(G.k));
 $('home2').addEventListener('click',home);
 $('toParent').addEventListener('click',parent);
 $('back').addEventListener('click',home);
+$('examGo').addEventListener('click',startExam);
+$('examBack').addEventListener('click',home);
 let armed=false;$('reset').addEventListener('click',()=>{if(!armed){armed=true;$('reset').textContent='Emin misiniz? Tekrar dokunun';setTimeout(()=>{armed=false;$('reset').textContent='Sıfırla'},3000);return}
-  for(const k in GAMES)st[k]={lv:1,c:0,t:0,run:0};st.stars=0;save();armed=false;$('reset').textContent='Sıfırla';parent()});
+  for(const k in GAMES)st[k]={lv:1,c:0,t:0,run:0};st.stars=0;st.exams=[];save();armed=false;$('reset').textContent='Sıfırla';parent()});
 home();
 }
 </script>
