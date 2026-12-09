@@ -65,6 +65,12 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:6px 0 0;font-weight:80
 .mir .big.q{background:#fff1b8;font-size:clamp(44px,8vw,72px);font-weight:800;color:#b5793d;box-shadow:inset 0 0 0 4px #e2b84c}
 .mline{width:10px;align-self:stretch;min-height:120px;border-radius:5px;background:linear-gradient(#cfeaff,#4aa3e8);box-shadow:0 0 14px #9fd3ff}
 .mir .to{width:clamp(36px,6vw,60px);flex:none;color:var(--wood)}
+.rotlab{display:grid;justify-items:center;gap:0;color:#2f6fe0;flex:none;width:clamp(70px,11vw,110px)}
+.rotlab svg{width:100%}.rotlab b{font-size:clamp(18px,2.6vw,26px);line-height:1}.rotlab small{font-size:clamp(12px,1.6vw,15px);font-weight:700;text-align:center}
+.mir .big.wide{width:clamp(160px,32vw,290px)}
+.ana{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px)}
+.ana .pair{display:flex;align-items:center;gap:clamp(4px,1vw,12px);background:rgba(181,121,61,.1);border-radius:22px;padding:clamp(6px,1.2vw,12px)}
+.ana .to{width:clamp(30px,5vw,50px);color:var(--wood)}
 .tbar{height:12px;width:min(420px,80%);background:#eadcc0;border-radius:6px;overflow:hidden}
 .tbar i{display:block;height:100%;width:100%;background:var(--wood);border-radius:6px;transition:width linear}
 .opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,20px)}
@@ -171,7 +177,7 @@ table.ex{width:100%;border-collapse:collapse;font-size:16px}table.ex td,table.ex
       <div class="row" style="align-items:center;gap:10px"><select id="voiceSel" style="font:inherit;font-size:1rem;padding:10px;border-radius:12px;max-width:100%;flex:1"></select><button class="btn" id="voiceTry">Dinle</button></div>
       <p class="note" id="voiceNote"></p>
       <p class="note">Ses robot gibiyse: tablette <b>Ayarlar → Genel yönetim → Metin okuma (TTS)</b> bölümünde tercih edilen motoru <b>Google Konuşma Hizmetleri</b> yapın, dişli simgesinden <b>Ses verilerini yükle → Türkçe</b> seçip yüksek kaliteli sesi indirin. Sonra bu ekranı kapatıp açın.</p>
-      <p class="note">Sorular 3. sınıf seviyesine göre ayarlı: küp sorularında en fazla 3 kat ve 18 küp, hafıza sorularında en fazla 6 şekil, ayna sorularında 4×4 desen, katlama sorularında en fazla iki kat, sayı sorularında 3. sınıf düzeyinde toplama ve çarpma var. Doğru yaptıkça zorlaşır, zorlanınca kolaylaşır. Bu bilgiler yalnızca bu tablette saklanır. Günde 15–20 dakika yeterli; hedef soruları ezberlemek değil, soru türlerine alışmak.</p>
+      <p class="note">Sorular 3. sınıf seviyesine göre ayarlı: küp sorularında en fazla 3 kat ve 18 küp, hafıza sorularında en fazla 6 şekil, ayna ve döndürme sorularında 4×4 desen, parça sorularında en fazla 5 karelik parça, katlama sorularında en fazla iki kat, sayı sorularında 3. sınıf düzeyinde toplama ve çarpma var. Doğru yaptıkça zorlaşır, zorlanınca kolaylaşır. Bu bilgiler yalnızca bu tablette saklanır. Günde 15–20 dakika yeterli; hedef soruları ezberlemek değil, soru türlerine alışmak.</p>
       <div class="row"><button class="btn" id="back">Geri dön</button><button class="btn ghost" id="reset" style="color:var(--ink);background:#eadcc0">Sıfırla</button></div>
     </div>
   </section>
@@ -267,6 +273,27 @@ function folded(fr,fc,ax,holes){
   if(ax!=='v')o+=`<line x1="${p}" y1="${p+fh}" x2="${p+fw}" y2="${p+fh}" stroke="#2f6fe0" stroke-width="3.5" stroke-dasharray="7 5"/><path d="M${p-4} ${p+fh*1.55} Q${p-22} ${p+fh} ${p-6} ${p+fh*.55}" fill="none" stroke="#2f6fe0" stroke-width="3" marker-end="url(#ah)"/>`;
   return`<svg viewBox="0 0 ${W+p+8} ${H+p+8}">${o}</svg>`;
 }
+
+// döndürme ve parça yardımcıları (hücre nesneleri: {"r,c": renk})
+const rotG=(cells,N)=>tf(cells,(r,c)=>[c,N-1-r]);                    // saat yönünde çeyrek tur
+const rotK=(cells,N,k)=>{for(let i=0;i<((k%4)+4)%4;i++)cells=rotG(cells,N);return cells};
+const flipG=(cells,N)=>tf(cells,(r,c)=>[r,N-1-c]);
+function norm(cells){const ks=Object.keys(cells).map(k=>k.split(',').map(Number)),mr=Math.min(...ks.map(x=>x[0])),mc=Math.min(...ks.map(x=>x[1]));return tf(cells,(r,c)=>[r-mr,c-mc])}
+const nkey=cells=>ckey(norm(cells));
+const dims=cells=>{const ks=Object.keys(cells).map(k=>k.split(',').map(Number));return[Math.max(...ks.map(x=>x[0]))+1,Math.max(...ks.map(x=>x[1]))+1]};
+const rotN=(cells,k)=>{for(let i=0;i<((k%4)+4)%4;i++){const[R]=dims(cells);cells=norm(tf(cells,(r,c)=>[c,R-1-r]))}return cells};
+const rotKeys=cells=>[0,1,2,3].map(k=>nkey(rotN(norm(cells),k)));
+function conn(cells){const ks=Object.keys(cells);if(!ks.length)return false;const seen=new Set([ks[0]]),q=[ks[0]];
+  while(q.length){const[r,c]=q.pop().split(',').map(Number);for(const[a,b]of[[r+1,c],[r-1,c],[r,c+1],[r,c-1]]){const k=ck(a,b);if(cells[k]&&!seen.has(k)){seen.add(k);q.push(k)}}}
+  return seen.size===ks.length}
+function nearG(cells,N){const e=Object.entries(cells),[k,v]=pick(e),[r,c]=k.split(',').map(Number);
+  const cand=e.flatMap(([kk])=>{const[a,b]=kk.split(',').map(Number);return[[a+1,b],[a-1,b],[a,b+1],[a,b-1]]}).filter(([a,b])=>a>=0&&b>=0&&a<N&&b<N&&!cells[ck(a,b)]);
+  if(!cand.length)return null;const o={...cells};delete o[k];o[ck(...pick(cand))]=v;return conn(o)?o:null}
+// yalnızca dolu hücreleri çiz, S×S alanın ortasına yerleştir
+function psv(cells,S){const s=24,p=3,[R,C]=dims(cells),ox=(S-C)*s/2,oy=(S-R)*s/2;
+  return`<svg viewBox="0 0 ${S*s+2*p} ${S*s+2*p}">${Object.entries(cells).map(([k,v])=>{const[r,c]=k.split(',').map(Number);return`<rect x="${p+ox+c*s}" y="${p+oy+r*s}" width="${s}" height="${s}" rx="3" fill="${v}" stroke="rgba(0,0,0,.28)" stroke-width="1.6"/>`}).join('')}</svg>`}
+function rotIcon(k){const ccw=k===3,half=k===2;
+  return`<div class="rotlab"><svg viewBox="0 0 100 100"><g ${ccw?'transform="translate(100 0) scale(-1 1)"':''}><path d="M${half?22:30} 70 A30 30 0 ${half?1:0} 1 ${half?78:72} ${half?70:36}" fill="none" stroke="#2f6fe0" stroke-width="9" stroke-linecap="round"/><path d="${half?'M66 66 L80 82 L92 62 Z':'M60 30 L80 26 L76 48 Z'}" fill="#2f6fe0"/></g></svg><b>${half?'½ tur':'¼ tur'}</b><small>${half?'':ccw?'saatin tersine':'saat yönünde'}</small></div>`}
 const toArrow='<svg class="to" viewBox="0 0 60 40"><path d="M4 20H48M36 8l14 12-14 12" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const eq=(...ps)=>`<div class="eq">${ps.map(x=>typeof x==='string'?(x.startsWith('<')?x:`<span>${x}</span>`):`<span class="ei">${svg(x)}</span>`).join('')}</div>`;
 function scaleSvg(L,R){
@@ -372,6 +399,63 @@ const GAMES={
       const o=shuf([ans,...ds]);
       return{stem:`<div class="mir"><div class="big">${folded(fr,fc,ax,holes)}</div>${toArrow}<div class="big q">?</div></div>`,opts:o.map(h=>({html:paper(FR,FC,h,folds)})),ans:o.indexOf(ans)};
     }},
+  rot:{name:'Şekil döndürme',desc:'Şekil dönünce nasıl görünür? Aklında çevir.',
+    say:'Şekil ok yönünde dönerse nasıl görünür?',
+    gen(l){
+      const N=l===1?3:4,n=[4,5,6][l-1],[c1,c2]=take(Object.values(COL),2);
+      const list=polyo(N,N,n),orig={};
+      list.forEach((k,i)=>orig[k]=l===1?c1:l===2?(i===0?c2:c1):(i%2?c2:c1));
+      const rk=rotKeys(orig);
+      if(rk[1]===rk[0]||rk[2]===rk[0])return this.gen(l);                  // dönünce aynı görünen şekil olmasın
+      const k=l===1?1:l===2?pick([1,2,3]):1+rnd(3),ans=rotK(orig,N,k);
+      let cands,seen;
+      if(l<3){cands=[orig,rotK(orig,N,k+1),rotK(orig,N,k+2),rotK(orig,N,k+3),flipG(ans,N),nearG(ans,N)];seen=new Set([nkey(ans)])}
+      else{const fl=flipG(orig,N);if(rk.includes(nkey(fl)))return this.gen(l);   // ayna hâli de dönmüş gibi görünmesin
+        cands=shuf([0,1,2,3].map(j=>rotK(fl,N,j))).concat([nearG(ans,N)]);seen=new Set(rk)}
+      const ds=[];for(const d of cands)if(d&&ds.length<3&&!seen.has(nkey(d))){seen.add(nkey(d));ds.push(d)}
+      if(ds.length<3)return this.gen(l);
+      const o=shuf([ans,...ds]);
+      const stem=l<3?`<div class="mir"><div class="big">${gsv(N,N,orig)}</div>${rotIcon(k)}<div class="big q">?</div></div>`:`<div class="mir"><div class="big">${gsv(N,N,orig)}</div></div>`;
+      return{stem,say:l<3?(k===2?'Şekil yarım tur dönerse nasıl görünür?':`Şekil ${k===1?'saat yönünde':'saatin tersine'} çeyrek tur dönerse nasıl görünür?`):'Hangisi bu şeklin döndürülmüş hâli? Dikkat, aynadaki hâli tuzak olabilir!',
+        opts:o.map(x=>({html:gsv(N,N,x)})),ans:o.indexOf(ans)};
+    }},
+  part:{name:'Parça–bütün',desc:'Boşluğu tam dolduran parçayı bul.',
+    say:'Sarı boşluğu hangi parça tam doldurur?',
+    gen(l){
+      const R=l===1?3:l===2?3:4,C=l===1?3:4,n=[3,4,5][l-1],BOARD='#5b8def',HOLE='#fff1b8',PC='#f28a1e';
+      const B=polyo(R,C,n),board={};
+      for(let r=0;r<R;r++)for(let c=0;c<C;c++)board[ck(r,c)]=B.includes(ck(r,c))?HOLE:BOARD;
+      const piece=norm(Object.fromEntries(B.map(k=>[k,PC]))),rk=rotKeys(piece);
+      if(l>1&&new Set(rk).size<2)return this.gen(l);                           // çok basit (kare) parça olmasın
+      const ans=l===3?rotN(piece,1+rnd(3)):piece,M=Math.max(R,C);
+      const grow=x=>{const e=Object.keys(x).map(k=>k.split(',').map(Number)),[r,c]=pick(e),[a,b]=pick([[r+1,c],[r,c+1],[r-1,c],[r,c-1]]);const o={...x};o[ck(a,b)]=PC;return norm(o)};
+      const shrink=x=>{const ks=Object.keys(x);if(ks.length<3)return null;const o={...x};delete o[pick(ks)];return conn(o)?norm(o):null};
+      const fl=norm(tf(piece,(r,c)=>[r,-c]));
+      const cands=[l===3?rotN(fl,rnd(4)):fl,grow(piece),shrink(piece),(nb=>nb&&norm(nb))(nearG(piece,M)),grow(piece),shrink(piece)];
+      const seen=new Set(rk),ds=[];
+      for(const d of cands)if(d&&ds.length<3&&Math.max(...dims(d))<=M&&!rotKeys(d).some(x=>seen.has(x))&&!ds.some(y=>rotKeys(y).includes(nkey(d)))){ds.push(l===3?rotN(d,rnd(4)):d)}
+      if(ds.length<3)return this.gen(l);
+      const S=Math.max(...[ans,...ds].flatMap(dims)),o=shuf([ans,...ds]);
+      return{stem:`<div class="mir"><div class="big wide">${gsv(R,C,board)}</div></div>`,say:l===3?'Sarı boşluğu hangi parça tam doldurur? Parçalar döndürülmüş olabilir.':null,
+        opts:o.map(x=>({html:psv(x,S)})),ans:o.indexOf(ans)};
+    }},
+  ana:{name:'Benzetme',desc:'İlk ikili arasındaki ilişkiyi bul, ikinciye uygula.',
+    say:'Birinci şekil ikinciye nasıl dönüştüyse, üçüncü de öyle dönüşür. Soru işaretine hangisi gelir?',
+    gen(l){
+      const rules=l===1?['col','shp']:l===2?['rot','rot','col']:['colrot','shpcol','rot'];
+      const rule=pick(rules),[s1,s2,s3]=take(SH.filter(x=>x!=='daire'),3),[x,y,z]=take(CN,3),RT=['ok','kalp','üçgen'];
+      let A,B,Cc,ans;
+      if(rule==='col'){A={t:s1,c:x};B={t:s1,c:y};Cc={t:s2,c:x};ans={t:s2,c:y}}                   // renk değişir
+      else if(rule==='shp'){A={t:s1,c:x};B={t:s2,c:x};Cc={t:s1,c:z};ans={t:s2,c:z}}              // şekil değişir
+      else{const d=pick([90,180,270]),t1=pick(RT),t2=pick(RT.filter(t=>t!==t1)),r0=rnd(4)*90,r1=rnd(4)*90;
+        const c2=rule==='colrot'?y:x;A={t:t1,c:x,r:r0};B={t:t1,c:c2,r:(r0+d)%360};
+        Cc={t:t2,c:rule==='colrot'?x:z,r:r1};ans={t:t2,c:rule==='colrot'?y:z,r:(r1+d)%360};}
+      if(rule==='shpcol'){A={t:s1,c:x};B={t:s2,c:y};Cc={t:s1,c:z};ans={t:s2,c:y}}                 // şekil ve renk birlikte
+      const T=ans.t,pool=[Cc,B,{...ans,c:Cc.c},{...ans,t:Cc.t},{...ans,c:pick(CN)},{...ans,t:s3},{...Cc,c:ans.c}];
+      if(ans.r!==undefined)pool.push(...[0,90,180,270].map(r=>({t:T,c:ans.c,r})));
+      const cell=s=>`<div class="cell">${svg(s)}</div>`;
+      return{stem:`<div class="ana"><div class="pair">${cell(A)}${toArrow}${cell(B)}</div><div class="pair">${cell(Cc)}${toArrow}<div class="cell q">?</div></div></div>`,...withOpts(ans,pool)};
+    }},
   num:{name:'Sayılarla düşün',desc:'Sayı dizileri, şekil bilmeceleri ve teraziler.',
     say:'Soru işaretine hangi sayı gelir?',
     gen(l){
@@ -449,6 +533,9 @@ const prev={
   mem:svg({t:'kalp',c:'mor'})+svg({t:'kare',c:'turuncu'})+'<div class="mini">?</div>',
   mirror:gsv(3,3,{'0,0':'#2f6fe0','1,0':'#2f6fe0','1,1':'#2f6fe0','2,0':'#2f6fe0'})+'<svg viewBox="0 0 10 100" style="width:8px"><rect width="10" height="100" rx="5" fill="#4aa3e8"/></svg>'+gsv(3,3,{'0,2':'#2f6fe0','1,2':'#2f6fe0','1,1':'#2f6fe0','2,2':'#2f6fe0'}),
   fold:folded(3,2,'v',[[1,0]])+'<div class="mini">?</div>',
+  rot:gsv(3,3,{'0,0':'#e8453c','1,0':'#e8453c','2,0':'#e8453c','2,1':'#e8453c'})+'<svg viewBox="0 0 100 100" style="width:30px"><path d="M30 70A30 30 0 0 1 72 36" fill="none" stroke="#2f6fe0" stroke-width="10" stroke-linecap="round"/><path d="M58 28L82 24L76 50Z" fill="#2f6fe0"/></svg><div class="mini">?</div>',
+  part:gsv(3,3,{'0,0':'#5b8def','0,1':'#5b8def','0,2':'#5b8def','1,0':'#5b8def','1,1':'#fff1b8','1,2':'#fff1b8','2,0':'#5b8def','2,1':'#5b8def','2,2':'#fff1b8'})+psv({'0,0':'#f28a1e','0,1':'#f28a1e','1,1':'#f28a1e'},2),
+  ana:svg({t:'kare',c:'mavi'})+svg({t:'kare',c:'kırmızı'})+svg({t:'kalp',c:'mavi'})+'<div class="mini">?</div>',
   num:'<div class="mini" style="background:#fff;color:var(--ink)">2</div><div class="mini" style="background:#fff;color:var(--ink)">4</div><div class="mini">?</div>',
   mix:[{t:'kalp',c:'kırmızı'},{t:'ok',c:'mavi',r:90},{t:'elmas',c:'turuncu'}].map(svg).join(''),
   exam:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="38" fill="#fff"/><circle cx="50" cy="54" r="38" fill="none" stroke="#ffd54a" stroke-width="8"/><rect x="42" y="4" width="16" height="10" rx="3" fill="#ffd54a"/><path d="M50 54V30M50 54l16 10" stroke="#1d4aa3" stroke-width="7" stroke-linecap="round"/></svg>'
@@ -470,7 +557,7 @@ function home(){
   $('badge').innerHTML=`${starSvg(1)}<span>${b[1]} · ${st.stars} yıldız</span>${nb?`<small>${nb[0]-st.stars} yıldız sonra: ${nb[1]}</small>`:''}`;
   $('cards').innerHTML=`<button class="card exam" data-k="exam"><div class="pv">${prev.exam}</div><b>Deneme sınavı</b><span>24 soru, 20 dakika. Gerçek sınav gibi.</span>${st.exams[0]?`<div class="lv" style="color:#ffe9a0">Son deneme: ${st.exams[0].c}/${st.exams[0].n}</div>`:''}</button>`+
   Object.entries(GAMES).map(([k,g])=>`<button class="card" data-k="${k}"><div class="pv">${prev[k]}</div><b>${g.name}</b><span>${g.desc}</span><div class="lv">Seviye: ${lvName[st[k].lv]}</div></button>`).join('')+
-  `<button class="card mix" data-k="mix"><div class="pv">${prev.mix}</div><b>Karışık macera</b><span>Sekiz oyundan karışık sorular.</span></button>`;
+  `<button class="card mix" data-k="mix"><div class="pv">${prev.mix}</div><b>Karışık macera</b><span>On bir oyundan karışık sorular.</span></button>`;
 }
 
 function start(k){stopTimers();G={k,n:8,i:0,res:[],lock:false};$('clock').classList.add('hidden');show('game');next()}
