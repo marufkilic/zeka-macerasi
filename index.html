@@ -167,6 +167,10 @@ table.ex{width:100%;border-collapse:collapse;font-size:16px}table.ex td,table.ex
     <div class="panel" style="margin-top:14px">
       <div id="stats"></div>
       <div id="exams"></div>
+      <h3 style="margin:14px 0 4px">Baykuşun sesi</h3>
+      <div class="row" style="align-items:center;gap:10px"><select id="voiceSel" style="font:inherit;font-size:1rem;padding:10px;border-radius:12px;max-width:100%;flex:1"></select><button class="btn" id="voiceTry">Dinle</button></div>
+      <p class="note" id="voiceNote"></p>
+      <p class="note">Ses robot gibiyse: tablette <b>Ayarlar → Genel yönetim → Metin okuma (TTS)</b> bölümünde tercih edilen motoru <b>Google Konuşma Hizmetleri</b> yapın, dişli simgesinden <b>Ses verilerini yükle → Türkçe</b> seçip yüksek kaliteli sesi indirin. Sonra bu ekranı kapatıp açın.</p>
       <p class="note">Sorular 3. sınıf seviyesine göre ayarlı: küp sorularında en fazla 3 kat ve 18 küp, hafıza sorularında en fazla 6 şekil, ayna sorularında 4×4 desen, katlama sorularında en fazla iki kat, sayı sorularında 3. sınıf düzeyinde toplama ve çarpma var. Doğru yaptıkça zorlaşır, zorlanınca kolaylaşır. Bu bilgiler yalnızca bu tablette saklanır. Günde 15–20 dakika yeterli; hedef soruları ezberlemek değil, soru türlerine alışmak.</p>
       <div class="row"><button class="btn" id="back">Geri dön</button><button class="btn ghost" id="reset" style="color:var(--ink);background:#eadcc0">Sıfırla</button></div>
     </div>
@@ -176,7 +180,6 @@ table.ex{width:100%;border-collapse:collapse;font-size:16px}table.ex td,table.ex
 <script>
 {
 const NAME='Yavuz Selim';
-const SPOKEN='Yavuz Sultan Selim Han Hazretleri';   // sesli okurken tam unvan
 const $=id=>document.getElementById(id);
 const COL={kırmızı:'#e8453c',mavi:'#2f6fe0',yeşil:'#2fae5b',sarı:'#f5c22b',mor:'#8a4fd8',turuncu:'#f28a1e'};
 const CN=Object.keys(COL);
@@ -418,7 +421,21 @@ const nextBadge=s=>BADGES.find(b=>b[0]>s);
 
 let lastSpeech='';
 function say(t,speak=true){$('say').textContent=t;lastSpeech=t;if(speak)talk(t)}
-function talk(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t.split(NAME).join(SPOKEN));u.lang='tr-TR';u.rate=.95;u.pitch=1.15;const v=s.getVoices().find(v=>v.lang&&v.lang.startsWith('tr'));if(v)u.voice=v;s.speak(u)}catch(e){}}
+const VKEY='bilgeBaykus.voice';
+function trVoices(){try{return speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('tr'))}catch(e){return[]}}
+function vScore(v){const n=v.name.toLowerCase();let x=0;
+  if(/natural|neural|online|enhanced|premium|wavenet/.test(n))x+=50;
+  if(/google/.test(n))x+=30; if(/samsung/.test(n))x+=10;
+  if(!v.localService)x+=5; if(/compact|espeak/.test(n))x-=40; return x}
+function pickVoice(){const vs=trVoices(),want=localStorage.getItem(VKEY);
+  if(want==='off')return'off';
+  return vs.find(v=>v.name===want)||vs.sort((a,b)=>vScore(b)-vScore(a))[0]||null}
+function talk(t){try{const s=window.speechSynthesis;if(!s)return;const v=pickVoice();if(v==='off')return;s.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';u.rate=1;u.pitch=1.05;if(v)u.voice=v;s.speak(u)}catch(e){}}
+function voiceUI(){const vs=trVoices().sort((a,b)=>vScore(b)-vScore(a)),cur=pickVoice();
+  $('voiceSel').innerHTML=vs.map(v=>`<option value="${v.name.replace(/"/g,'&quot;')}"${cur&&cur!=='off'&&cur.name===v.name?' selected':''}>${v.name}</option>`).join('')+`<option value="off"${cur==='off'?' selected':''}>Ses kapalı</option>`;
+  $('voiceNote').textContent=vs.length?`Bu tablette ${vs.length} Türkçe ses var. Hangisi kulağa hoş geliyorsa onu seçin.`:'Bu tablette Türkçe ses bulunamadı. Aşağıdaki adımlarla Google Türkçe sesini yükleyin.'}
+try{speechSynthesis.onvoiceschanged=()=>{if(!$('parent').classList.contains('hidden'))voiceUI()}}catch(e){}
 let ac;function beep(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();(ok?[660,880]:[300,220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+i*.12;o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.18,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.25);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+.3)})}catch(e){}}
 
 function show(id){for(const s of['home','game','result','parent','intro'])$(s).classList.toggle('hidden',s!==id)}
@@ -504,7 +521,7 @@ function answer(i){
   save();beep(ok);
   btns.forEach((b,j)=>b.classList.add(j===q.ans?'good':j===i?'bad':'dim'));
   const streak=G.res.slice(-3).length===3&&G.res.slice(-3).every(Boolean);
-  say(ok?(streak?`Üst üste üç doğru! Harikasın ${NAME}!`:pick(['Harika!',`Süpersin ${NAME}!`,'Aferin, doğru!',`Bravo ${NAME}!`,'Tam isabet!','Maşallah Hünkârım!','Fetih gibi cevap!','Çok iyi!'])):`Olsun ${NAME}, doğrusu yeşil olan. Bir sonrakinde yaparsın!`);
+  say(ok?(streak?`Üst üste üç doğru! Harikasın ${NAME}!`:pick(['Harika!',`Süpersin ${NAME}!`,'Aferin, doğru!',`Bravo ${NAME}!`,'Tam isabet!','Maşallah!','Kafana sağlık!','Çok iyi!'])):`Olsun ${NAME}, doğrusu yeşil olan. Bir sonrakinde yaparsın!`);
   $('owl').style.transform=ok?'translateY(-8px) rotate(-6deg)':'rotate(6deg)';
   G.timer=setTimeout(()=>{$('owl').style.transform='';G.i++;next()},ok?1200:2400);
 }
@@ -532,7 +549,7 @@ function finishExam(timeout){
   show('result');say($('resT').textContent+' '+$('resS').textContent+(nb?` Yeni rozet kazandın: ${nb}!`:''));
 }
 function parent(){
-  stopTimers();show('parent');say('Burası anne ve baba için.',false);
+  stopTimers();show('parent');voiceUI();
   $('stats').innerHTML=Object.entries(GAMES).map(([k,g])=>{const s=st[k],p=s.t?Math.round(100*s.c/s.t):0;
     return`<div class="stat" style="margin-bottom:12px"><b>${g.name}</b><div class="meter"><i style="width:${p}%"></i></div><em>%${p} · ${s.t} soru</em><span class="note" style="grid-column:1/-1;margin-top:-6px">Şu anki seviye: ${lvName[s.lv]}${s.t>=6&&p<60?' — bu türde biraz daha pratik iyi gelir.':''}</span></div>`}).join('')+
     `<p style="margin:0;font-weight:700">Toplam yıldız: ${st.stars} · Rozet: ${badgeOf(st.stars)[1]}</p>`;
@@ -550,6 +567,8 @@ $('again').addEventListener('click',()=>G.k==='exam'?intro():start(G.k));
 $('home2').addEventListener('click',home);
 $('toParent').addEventListener('click',parent);
 $('back').addEventListener('click',home);
+$('voiceSel').addEventListener('change',e=>{localStorage.setItem(VKEY,e.target.value);if(e.target.value!=='off')talk('Merhaba '+NAME+', ben Bilge Baykuş!')});
+$('voiceTry').addEventListener('click',()=>{const v=pickVoice();if(v==='off'){localStorage.removeItem(VKEY);voiceUI()}talk('Merhaba '+NAME+', ben Bilge Baykuş! Hadi birlikte düşünelim.')});
 $('examGo').addEventListener('click',startExam);
 $('examBack').addEventListener('click',home);
 let armed=false;$('reset').addEventListener('click',()=>{if(!armed){armed=true;$('reset').textContent='Emin misiniz? Tekrar dokunun';setTimeout(()=>{armed=false;$('reset').textContent='Sıfırla'},3000);return}
