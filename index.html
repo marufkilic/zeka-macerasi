@@ -235,6 +235,37 @@ table.ex{width:100%;border-collapse:collapse;font-size:16px}table.ex td,table.ex
 .ptag{display:inline-block;background:#efe6ff;color:#4b2696;border-radius:999px;padding:1px 12px;font-size:16px;font-weight:800;margin-left:8px;white-space:nowrap}
 @media(max-width:899px){.opts.ta.f{grid-template-columns:repeat(6,minmax(0,1fr))}.opts.ta.f .opt{grid-column:span 2}.opts.ta.f .opt:nth-child(4){grid-column:2/span 2}.opts.ta.f .opt svg{max-height:104px}.opts.ta.f.m .opt svg{max-height:none}.opts.ta.h .opt svg{max-height:60px}.opts.ta.l{grid-template-columns:minmax(0,1fr);gap:12px}.opts.ta.l .opt{min-height:60px;flex-direction:row;justify-content:flex-start;gap:14px;padding:8px 18px}.opts.ta.l .ot{text-align:left}}
 @media(max-width:600px){.tabs button{padding:8px 4px;font-size:15px}.tabs small{font-size:11px}.app.tl .owl{width:52px;height:52px}.tt thead th{font-size:10px}}
+/* ---- bölümler ve fen ---- */
+.tabs.two{border-radius:26px}.tabs.two button{border-radius:21px;min-height:70px;font-size:clamp(21px,3vw,27px)}.tabs.two small{font-size:14px;margin-top:2px}
+.subs{display:flex;gap:10px;margin-top:12px}
+.subs button{flex:1;min-height:58px;border-radius:18px;padding:7px 12px;background:rgba(255,255,255,.1);color:var(--txt);font-weight:800;font-size:clamp(18px,2.4vw,21px);line-height:1.1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+.subs small{display:block;font-size:13px;font-weight:600;opacity:.8}
+.subs button[aria-selected=true]{background:var(--moon);color:var(--ink);box-shadow:0 4px 0 #c99a12}
+.card.tex.fx{background:#0c7a6c;box-shadow:0 8px 0 #07524a}
+.cat.more .cards{grid-template-columns:minmax(0,460px)}
+.opts.ta.L{grid-template-columns:minmax(0,1fr);gap:11px}
+.opts.ta.L .opt{min-height:58px;flex-direction:row;justify-content:flex-start;gap:14px;padding:8px 18px}
+.opts.ta.L .ot{text-align:left;font-size:clamp(18px,2.4vw,21px);font-weight:600;line-height:1.3}.opts.ta.L .ot b{font-weight:800}
+@media(min-width:900px){#game .opts.ta.L{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 14px}#game .opts.ta.L .opt:nth-child(5){grid-column:1/-1}}
+.fhead{display:flex;align-items:center;gap:16px;margin-bottom:.5em}.fhead .emo{font-size:46px;flex:none}.fhead p{margin:0}.fhead h3{margin:0;font-size:1.25em;line-height:1.2}
+.pano{list-style:none;margin:0;padding:14px;width:100%;box-sizing:border-box;display:grid;gap:8px;background:#c98d4e;border-radius:16px;box-shadow:inset 0 0 0 6px #9a6632;font-size:clamp(17px,2.2vw,19px);line-height:1.3;font-weight:600}
+.pano li{background:#fffdf4;border-radius:8px;padding:8px 14px;border-left:6px solid #e85d75}.pano li:nth-child(2n){border-color:#2f6fe0}.pano li:nth-child(3n){border-color:#2fae5b}
+.defs{display:grid;gap:8px;width:100%;font-size:clamp(16px,2vw,18px);line-height:1.3}.defs div{background:#fff;border-radius:13px;padding:8px 14px;box-shadow:inset 0 0 0 2px #ecdcb6}.defs b{display:block;color:#b5541d}
+.nums{padding-left:0;list-style:none;counter-reset:n;display:grid;gap:7px}.nums li{counter-increment:n;background:#fff;border-radius:12px;padding:7px 12px 7px 50px;position:relative;box-shadow:inset 0 0 0 2px #ecdcb6;line-height:1.35}.nums li::before{content:counter(n);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:29px;height:29px;border-radius:50%;background:var(--moon);font-weight:800;display:grid;place-items:center;font-size:18px;line-height:1}
+.puz{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:min(100%,290px);background:#6b4212;padding:4px;border-radius:18px;overflow:hidden}.puz>div{display:grid;place-items:center;align-content:center;gap:4px;padding:12px 4px;font-size:21px;line-height:1.1}.puz .emo{font-size:46px}.puz>div:first-child{border-radius:14px 0 0 0}
+.puz.mini4{width:104px;gap:3px;padding:3px;border-radius:13px}.puz.mini4>div{padding:7px 0;font-size:25px}
+.mer{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:5px;font-size:clamp(17px,2.2vw,19px);font-weight:500;line-height:1.3}.mer li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:11px;padding:6px 12px;box-shadow:inset 0 0 0 2px #ecdcb6;min-height:40px;box-sizing:border-box}.mer li>b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--moon);display:grid;place-items:center;line-height:1}.mer i{font-style:normal;font-weight:800;font-size:1.4em;line-height:1;color:#b5541d;background:#fff1b8;border-radius:9px;padding:3px 22px;box-shadow:inset 0 0 0 2px #e2b84c}.mer em{font-style:normal;margin-left:auto;font-size:24px;line-height:1}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:460px}.agrid>div{position:relative;background:#fff;border-radius:14px;padding:10px 4px 7px;display:grid;justify-items:center;gap:3px;box-shadow:inset 0 -4px 0 #eadcc0}.agrid .emo{font-size:clamp(32px,4.6vw,42px)}.agrid b{font-size:clamp(14px,1.8vw,17px);line-height:1.15;text-align:center}.agrid i{position:absolute;left:6px;top:6px;font-style:normal;font-weight:800;font-size:16px;width:26px;height:26px;border-radius:50%;background:var(--moon);display:grid;place-items:center;line-height:1}
+.tqt ul.rlist,.tqt ul.talks{list-style:none;padding:0;display:grid;gap:7px}.rlist li,.talks li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:13px;padding:7px 14px;box-shadow:inset 0 0 0 2px #ecdcb6;line-height:1.35}.rlist b{flex:none;min-width:38px;text-align:center;background:var(--moon);border-radius:9px;line-height:1.5}.talks .emo{font-size:32px;flex:none}.tqt .hl{display:inline-block;margin:0 4px 6px 0;font-weight:700}
+@media(min-width:900px){.tqt ul.rlist,.tqt ul.talks{grid-template-columns:1fr 1fr}}
+.objs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;margin-bottom:14px}.objs>div{background:#fff;border-radius:13px;padding:9px 15px;text-align:center;box-shadow:inset 0 -4px 0 #eadcc0;font-size:clamp(17px,2.2vw,19px);line-height:1.2}.objs small{display:block;font-size:15px;font-weight:600;color:#6b4a1c}.objs small.sol{display:none}.shown .objs small.sol{display:block;color:#1c8544}
+.tt.lab svg{width:38px;height:38px;display:block;margin:2px auto}.tt.lab td{color:var(--ink)}
+.syms{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}.opts.ta .syms svg{width:36px;height:36px;max-height:none}
+.tt.qa{max-width:none;font-size:clamp(17px,2.2vw,19px)}.tt.qa td{font-size:1em;line-height:1.35;text-align:left;padding:7px 12px;color:var(--ink);font-weight:600}.tt.qa td:last-child{white-space:nowrap;font-weight:800;text-align:center}.tt.qa td.un{background:#fff1b8!important;font-size:1.35em;color:#b5541d}
+.tt.ans{max-width:none}.tt.ans thead th{font-size:17px;padding:7px}.tt.ans td{font-size:1.1em;color:var(--ink)}
+@media(max-width:899px){.opts.ta.y{grid-template-columns:repeat(6,minmax(0,1fr))}.opts.ta.y .opt{grid-column:span 2}.opts.ta.y .opt:nth-child(4){grid-column:2/span 2}}
+@media(max-width:600px){.tabs.two button{min-height:60px}.fhead .emo{font-size:36px}.puz.mini4{width:82px}.opts.ta .syms svg{width:26px;height:26px}.tt.qa td:last-child{white-space:normal}}
+@media(min-width:900px){.tq:not(.nofig):has(.nums){grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}.nums li{line-height:1.3}.puz:not(.mini4){width:min(100%,270px)}.tq:not(.nofig):has(.mer){grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}#game .opts.ta.L.k{grid-template-columns:repeat(3,minmax(0,1fr))}#game .opts.ta.L.k .opt:nth-child(5){grid-column:auto}#game .opts.ta.L.k .opt{padding:8px 12px;gap:10px}#game .opts.ta.L.k .ot{font-size:19px}.tqt p.osr{font-size:.9em}.tqt .osr .hl{margin:0 1px 4px 0;padding:0 8px}.rlist li{padding:5px 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -285,14 +316,14 @@ table.ex{width:100%;border-collapse:collapse;font-size:16px}table.ex td,table.ex
   </section>
 
   <section id="introT" class="hidden">
-    <h1>Tales matematik denemesi</h1>
+    <h1 id="txT">Tales matematik denemesi</h1>
     <div class="panel" style="margin-top:14px">
       <ul class="rules">
         <li>15 soru var. Her soruda 5 şık bulunur: A, B, C, D, E.</li>
         <li>İlk sorular 3 puan, son sorular 7 puan. Hepsi doğruysa 75 puan.</li>
         <li>Burada süre sınırı yok. Uzun soruları iki kez oku.</li>
         <li>Bir şıkka dokun, sonra “Sonraki soru”ya bas. Basmadan önce fikrini değiştirebilirsin.</li>
-        <li>Bilmediğin soruyu boş geçebilirsin. Yanında kâğıt kalem olsun!</li>
+        <li>Bilmediğin soruyu boş geçebilirsin. <span id="txL">Yanında kâğıt kalem olsun!</span></li>
         <li>Doğruları ve açıklamaları en sonda görürsün.</li>
       </ul>
       <div class="row"><button class="btn" id="texGo">Denemeyi başlat</button><button class="btn ghost" id="texBack" style="color:var(--ink);background:#eadcc0">Geri dön</button></div>
@@ -326,7 +357,7 @@ table.ex{width:100%;border-collapse:collapse;font-size:16px}table.ex td,table.ex
       <p class="note">Ses robot gibiyse: tablette <b>Ayarlar → Genel yönetim → Metin okuma (TTS)</b> bölümünde tercih edilen motoru <b>Google Konuşma Hizmetleri</b> yapın, dişli simgesinden <b>Ses verilerini yükle → Türkçe</b> seçip yüksek kaliteli sesi indirin. Sonra bu ekranı kapatıp açın.</p>
       <p class="note">1. aşama bölümü, BİLSEM hazırlık kitaplarındaki 9 başlığa göre gruplandı: bellek, kavram ilişkisi, görsel bağlantılar, parça–bütün, şekil–gölge, üç boyutlu düşünme, şifre çözme, sözel dikkat ve resim atölyesi. Çocuk her oyuna girerken Kolay, Orta, Zor ya da Otomatik seviyeyi kendisi seçer; Otomatik’te doğru yaptıkça zorlaşır. Yanlış cevapta doğrusu yeşil gösterilir, kısa bir ipucu çıkar ve çocuk “Devam”a basınca sıradaki soruya geçilir. Sesli okuma başta kapalıdır; sağ üstteki hoparlör düğmesiyle açılır.</p>
       <p class="note">Sorular 3. sınıf seviyesine göre ayarlı: küp sorularında en fazla 3 kat ve 18 küp, hafıza sorularında en fazla 6 şekil, ayna ve döndürme sorularında 4×4 desen, parça sorularında en fazla 5 karelik parça, katlama sorularında en fazla iki kat, sayı sorularında 3. sınıf düzeyinde toplama ve çarpma var. Doğru yaptıkça zorlaşır, zorlanınca kolaylaşır. 2. aşama bölümü bire bir değerlendirmedeki soru türlerine aşinalık içindir; sorular bize özgüdür, gerçek testin soruları değildir. Gerçek testte cevaplar sözlü verilir: “Nasıl benzer?” ve “Kelime ne demek?” sorularında şıklara bakmadan önce çocuğunuza cevabı sesli söyletmek iyi bir alıştırmadır. Bu bilgiler yalnızca bu tablette saklanır. Günde 15–20 dakika yeterli; hedef soruları ezberlemek değil, soru türlerine alışmak.</p>
-      <p class="note">Tales sekmesindeki sorular, yarışmanın yayımladığı 3. sınıf matematik örnek kitapçığındaki soru tarzlarına benzer; metinler ve şekiller bize özgüdür, yarışmanın kendi soruları değildir. 15 soru ve 75 puan o örnek kitapçığın düzenidir; gerçek yarışmada soru sayısı, süre ve puanlama farklı olabilir. Fen bölümü henüz yok.</p>
+      <p class="note">Tales bölümündeki matematik ve fen soruları, yarışmanın yayımladığı 3. sınıf örnek kitapçıklarındaki soru tarzlarına benzer; metinler ve şekiller bize özgüdür, yarışmanın kendi soruları değildir. Her derste 15 soru ve 75 puan o örnek kitapçıkların düzenidir; gerçek yarışmada soru sayısı, süre ve puanlama farklı olabilir. Fen konuları: kuvvet ve hareket, duyu organları, maddenin özellikleri ve hâlleri, canlılar, bir de bilim metni okuma. Okuma metinleri ve cümleler hazır bir listeden gelir; çok sık oynanırsa aynıları yeniden çıkabilir.</p>
       <div class="row"><button class="btn" id="back">Geri dön</button><button class="btn ghost" id="reset" style="color:var(--ink);background:#eadcc0">Sıfırla</button></div>
     </div>
   </section>
@@ -1279,12 +1310,173 @@ const TCATS=[
  {id:'t-yol',n:'Yollar ve çizgiler',e:'🧭',c:'#2fae5b',d:'Takip et, doğru yolu bul.',g:['trenk','tboru','tciz']}];
 const TEX=[[3,1],[4,2],[5,2],[6,3],[7,3]]; // puan → seviye; her puandan 3 soru
 
+// ---------- TALES: fen soruları (bilgi bankası + üreticiler) ----------
+// aynı bilgi arka arkaya gelmesin: son kullanılanları en sona bırak
+const RECENT={};
+function fresh(id,arr,n,kf=x=>String(x[0]||x)){const R=RECENT[id]=RECENT[id]||[],c=shuf(arr).sort((a,b)=>R.indexOf(kf(a))-R.indexOf(kf(b))).slice(0,n);c.forEach(x=>{const k=kf(x),i=R.indexOf(k);if(i>=0)R.splice(i,1);R.push(k)});return c}
+const TL=t=>`<span class="ot">${t}</span>`,ROM=['I','II','III','IV','V','VI','VII'];
+// T: [cümle, seviye]  F: [cümle, seviye, neden]
+function stmQ(id,B,l,intro,emo,ds){
+  const T=B.T.filter(x=>x[1]<=l),F=B.F.filter(x=>x[1]<=l&&(l<3||x[1]>1)),neg=l===1||rnd(2);let q,why,c;
+  if(neg){const f=fresh(id+'F',F,1)[0];q=five(f[0],fresh(id+'T',T,4).map(x=>x[0]),TL);why=`Bu cümle yanlış. ${f[2]}`;c=[f[0]]}
+  else{const t=fresh(id+'T',T,1)[0],fs=fresh(id+'F',B.F.filter(x=>x[1]<=l),4);q=five(t[0],fs.map(x=>x[0]),TL);why=`Öteki cümlelerin hepsinde hata var. Örneğin “${fs[0][0]}” yanlıştır: ${fs[0][2]}`;c=[t[0]]}
+  return{stem:tq(`<div class="fhead"><span class="emo">${emo}</span><div>${intro}</div></div>`,'',`Hangi cümle <u>${neg?'yanlıştır':'doğrudur'}</u>?`),o:'L',...q,why,chk:{neg:!!neg}}}
+const KUV={T:[['Kapıyı kendimize doğru açarken çekme kuvveti uygularız.',1],['Duran bir topa vurunca top hareket eder.',1],['Çekmeceyi açarken çekme kuvveti uygularız.',1],['Bebek arabasını öne doğru sürerken itme kuvveti uygularız.',1],['İtme ve çekme birer kuvvettir.',1],['Kuvvet uygulayarak hareketli bir cismi durdurabiliriz.',1],
+  ['Kuvvet, bir cismin hareket yönünü değiştirebilir.',2],['Oyun hamuruna kuvvet uygulayınca şekli değişir.',2],['Halat çekme yarışında iki takım da çekme kuvveti uygular.',2],['Hızla gelen bir bisiklet tehlikeli olabilir.',2],['Frene basınca bisiklet yavaşlar.',2],['Hareket eden bir arabayı arkasından itersek hızlanabilir.',2]],
+ F:[['Çekmeceyi kendimize doğru açarken itme kuvveti uygularız.',1,'Bir şeyi kendimize doğru getirirken çekeriz.'],['Duran bir oyuncak arabayı hiçbir kuvvet hareket ettiremez.',1,'İterek ya da çekerek duran arabayı hareket ettirebiliriz.'],['Yuvarlanan bir topu durdurmanın hiçbir yolu yoktur.',1,'Topa ters yönde kuvvet uygularsak durdurabiliriz.'],['Yalnızca itme kuvvettir, çekme kuvvet değildir.',1,'İtme de çekme de kuvvettir.'],
+  ['Kuvvet, bir cismin yönünü hiçbir zaman değiştiremez.',2,'Gelen topa yandan vurunca yönü değişir.'],['Kuvvet yalnızca duran cisimlere uygulanabilir.',2,'Hareket eden cisimlere de kuvvet uygulanır; frene basmak gibi.'],['Süngeri sıkınca şeklinde hiçbir değişiklik olmaz.',2,'Kuvvet bazı cisimlerin şeklini değiştirir.'],['Hareket yönünün tersine kuvvet uygulamak cismi hızlandırır.',2,'Ters yöndeki kuvvet cismi yavaşlatır ya da durdurur.'],['Hareketli cisimler hiçbir zaman tehlike oluşturmaz.',2,'Hızlı giden araba ya da salıncak çarpabilir.'],
+  ['Bir cismi hareket ettirmek için mutlaka elimizle dokunmalıyız.',3,'Rüzgâr yaprağı, mıknatıs çiviyi elimiz değmeden hareket ettirir.']]};
+const HAL={T:[['Taş katı bir maddedir.',1],['Süt sıvı bir maddedir.',1],['Balonun içindeki hava gaz hâlindedir.',1],['Sıvılar konuldukları kabın şeklini alır.',1],['Tahta kaşığın belirli bir şekli vardır.',1],
+  ['Gazlar bulundukları ortama yayılır.',2],['Su buharı gaz hâlindedir.',2],['Buz, suyun katı hâlidir.',2],['Kum, taneleri küçük olsa da katıdır.',2],['Meyve suyu akışkandır.',2],
+  ['Hava gözle görünmese de bir maddedir.',3],['Sünger yumuşak bir katıdır.',3],['Sütü başka kaba boşaltınca şekli değişir, miktarı değişmez.',3]],
+ F:[['Meyve suyu katı bir maddedir.',1,'Meyve suyu akar ve kabının şeklini alır; sıvıdır.'],['Taş, konulduğu kabın şeklini alır.',1,'Taş katıdır, şekli kendine özgüdür.'],['Soluduğumuz hava sıvı bir maddedir.',1,'Hava gazdır.'],['Sıvıların kendine ait belirli bir şekli vardır.',1,'Sıvılar konuldukları kabın şeklini alır.'],
+  ['Kum, kabın şeklini aldığı için sıvıdır.',2,'Her kum tanesi ayrı bir katıdır, kendi şekli vardır.'],['Gazlar yayılmaz, oldukları yerde durur.',2,'Gazlar bulundukları ortama yayılır; koku bu yüzden her yere gider.'],['Buz sıvı bir maddedir.',2,'Buz, suyun donmuş, yani katı hâlidir.'],
+  ['Hava görünmediği için madde değildir.',3,'Hava yer kaplar; balonu şişiren odur.'],['Sütü geniş bir kaba boşaltınca miktarı azalır.',3,'Yalnızca şekli değişir, miktarı aynı kalır.'],['Bütün katılar serttir.',3,'Sünger ve pamuk katıdır ama yumuşaktır.']]};
+const HRK={'hızlanma':['Duraktan kalkıp yola çıkan otobüs','Yarışa yeni başlayan koşucu','Havalanmak için pistte koşturan uçak','Yokuş aşağı bırakılan kaykay'],'yavaşlama':['Kırmızı ışıkta durmaya hazırlanan araba','İstasyona yanaşan tren','Frene basan bisikletli','Piste indikten sonra durmaya çalışan uçak'],
+ 'dönme':['Çalışan vantilatörün kanatları','Yerde fır fır eden topaç','Lunaparktaki atlıkarınca','Rüzgârda çalışan yel değirmeni'],'sallanma':['Salıncaktaki çocuk','Beşikte uyutulan bebek','Eski duvar saatinin sarkacı','Hamakta dinlenen dede'],
+ 'yön değiştirme':['Duvara çarpıp geri gelen top','Masa tenisinde raketle geri gönderilen top','Direğe çarpıp yana giden futbol topu','Taşa çarpmamak için sağa kıvrılan bisiklet']};
+const HBAD={'hızlanma':['yavaşlama','sallanma'],'yavaşlama':['hızlanma','sallanma'],'dönme':['sallanma'],'sallanma':['dönme'],'yön değiştirme':['sallanma']};
+const ORG={göz:['👁️',['Renkleri ve şekilleri ayırt etmemizi sağlar.','Karşıdan gelen arkadaşımızı görmemizi sağlar.','Tahtadaki yazıyı okumamızı sağlar.'],['Kitap okurken kitapla aramızda yeterli mesafe bırakmalıyız.','Ekrana uzun süre bakmamalıyız.','Başkasının gözlüğünü takmamalıyız.'],['Gökkuşağının renklerini tek tek saydım.','Uzaktaki tabelayı okudum.']],
+ kulak:['👂',['Zilin çaldığını duymamızı sağlar.','Arkadan gelen arabanın sesini fark etmemizi sağlar.','Kuş seslerini ayırt etmemizi sağlar.'],['Çok yüksek sesle müzik dinlememeliyiz.','Gürültülü yerlerde uzun süre kalmamalıyız.','Sesleri az duymaya başlarsak doktora gitmeliyiz.'],['Karanlıkta telefonun nerede çaldığını buldum.','Kapının arkasındaki kişiyi sesinden tanıdım.']],
+ burun:['👃',['Çiçeklerin kokusunu ayırt etmemizi sağlar.','Soluduğumuz havadaki tozu tutar.','Yanan yemeği kokusundan fark etmemizi sağlar.'],['Tanımadığımız maddeleri yakından koklamamalıyız.','İçindeki kılları koparmamalıyız.','Nezle olunca temiz bir mendille silmeliyiz.'],['Tencerenin kapağını açmadan balık piştiğini anladım.','Hangi çiçeğin gül olduğunu gözüm kapalı, dokunmadan bildim.']],
+ dil:['👅',['Tatlıyı ekşiden ayırmamızı sağlar.','Lokmayı ağzımızda çevirmemize yardım eder.','Yemeğin tuzlu olup olmadığını anlamamızı sağlar.'],['Çok sıcak şeyler yiyip içmemeliyiz.','Dişlerimizi fırçalarken onu da temizlemeliyiz.','Çok acı ve çok asitli yiyeceklerden kaçınmalıyız.'],['Çorbaya tuz konmadığını fark ettim.','Limonatanın şekerinin az olduğunu anladım.']],
+ deri:['✋',['Suyun sıcak mı soğuk mu olduğunu hissetmemizi sağlar.','Vücudumuzu dıştan kaplar, mikroplardan korur.','Dokunduğumuz şeyin pürüzlü olduğunu anlamamızı sağlar.'],['Güneşe çıkarken güneş kremi sürmeliyiz.','Sık sık yıkanarak vücudumuzu temiz tutmalıyız.','Yanık olursa doktora göstermeliyiz.'],['Karanlıkta yastığın yumuşak olduğunu anladım.','Rüzgârın serin estiğini hissettim.']]};
+const ON=Object.keys(ORG);
+// madde → [kesin özellikler, kesin olmayanlar]
+const MAD={'Taş':[['sert','pürüzlü'],['yumuşak','esnek','kokulu']],'Cam bardak':[['sert','pürüzsüz','kırılgan'],['yumuşak','esnek','pürüzlü']],'Ayna':[['sert','pürüzsüz','kırılgan'],['yumuşak','esnek','pürüzlü']],'Banyo süngeri':[['yumuşak','esnek','pürüzlü'],['sert','kırılgan','pürüzsüz']],'Paket lastiği':[['esnek','yumuşak'],['sert','kırılgan']],'Ağaç gövdesi':[['sert','pürüzlü'],['yumuşak','pürüzsüz']],
+ 'Porselen tabak':[['sert','pürüzsüz','kırılgan'],['yumuşak','esnek','pürüzlü']],'Çelik kaşık':[['sert','pürüzsüz'],['yumuşak','kırılgan','pürüzlü']],'Havlu':[['yumuşak','pürüzlü'],['sert','kırılgan']],'Limon':[['kokulu','renkli'],['kırılgan']],'Gül':[['kokulu','renkli'],['sert','kırılgan']]};
+const MK=Object.keys(MAD);
+const OPP={sert:'yumuşak',yumuşak:'sert',pürüzlü:'pürüzsüz',pürüzsüz:'pürüzlü'};
+const PR=['pürüzlü','pürüzsüz','sert','yumuşak','esnek','kırılgan'];
+// tam özellik satırları (PR sırasıyla)
+const VEC={'100100':['havlu','halı'],'101000':['taş','ağaç gövdesi'],'011001':['cam bardak','ayna','porselen tabak'],'100110':['banyo süngeri'],'010110':['paket lastiği','balon'],'011000':['çelik kaşık','metal bilye'],'010100':['oyun hamuru']};
+const vdif=(a,b)=>[...a].filter((c,i)=>c!==b[i]).length;
+const ANI={omurgasız:['karınca 🐜','arı 🐝','kelebek 🦋','ahtapot 🐙','salyangoz 🐌','örümcek 🕷️','yengeç 🦀','akrep 🦂'],memeli:['kedi 🐱','inek 🐄','yunus 🐬','yarasa 🦇','balina 🐳','fil 🐘','kirpi 🦔','tavşan 🐰','fare 🐭'],diğer:['tavuk 🐔','penguen 🐧','kartal 🦅','baykuş 🦉','köpek balığı 🦈','yılan 🐍','kertenkele 🦎','kaplumbağa 🐢','timsah 🐊','kurbağa 🐸']};
+const TRK={omurgasız:['ahtapot','salyangoz','yengeç','akrep'],memeli:['yunus','yarasa','balina','kirpi'],diğer:['penguen','köpek balığı','yılan','kaplumbağa','kurbağa']};
+const CAN={'Büyüme':['Fidan yıllar içinde kocaman bir ağaç olur.','Yavru kedinin boyu her ay biraz uzar.'],'Beslenme':['İnek çayırda ot yer.','Yeşil bitki, güneş ışığıyla kendi besinini yapar.'],'Tepki verme':['Kirpiye dokununca top gibi büzülür.','Küstüm otu dokununca yapraklarını kapatır.'],'Hareket':['Kartal kanat çırparak başka bir ağaca gider.','Yılan sürünerek ilerler.'],
+ 'Üreme':['Köpek beş yavru doğurur.','Tavuğun yumurtasından civciv çıkar.'],'Boşaltım':['Böbrekler zararlı maddeleri idrarla dışarı atar.','Çok koşan çocuk terler.'],'Solunum':['Balık, solungaçlarıyla sudaki oksijeni alır.','Uyuyan bebeğin göğsü nefesle inip kalkar.']};
+// [emoji, başlık, metin, [söylenebilir…], [[söylenemez, neden]…]]
+const MET=[[
+ ['🐦','Flamingolar','Flamingolar pembe doğmaz, yavruyken tüyleri gridir. Yedikleri küçük karidesler ve su yosunları zamanla tüylerini pembeleştirir. Flamingolar çoğu zaman tek ayak üstünde dinlenir.',['Yavru flamingoların tüyleri gridir.','Flamingonun rengini yediği besinler etkiler.','Flamingolar karides yiyebilir.','Flamingolar tek ayak üstünde dinlenebilir.'],[['Flamingolar yumurtadan pembe çıkar.','Metinde yavruların gri olduğu yazıyor.'],['Flamingolar yalnızca balıkla beslenir.','Metinde karides ve su yosunu yedikleri yazıyor.']]],
+ ['🌵','Kaktüsler','Kaktüsler çöl gibi kurak yerlerde yaşayabilir. Kalın gövdelerinde su depolarlar. Yaprakları diken şeklindedir. Dikenler hem su kaybını azaltır hem de kaktüsü hayvanlardan korur.',['Kaktüsler gövdelerinde su saklar.','Dikenler kaktüsü korur.','Kaktüsler az yağış alan yerlerde yaşayabilir.','Kaktüsün dikenleri aslında yapraklarıdır.'],[['Kaktüslerin suya hiç ihtiyacı yoktur.','Su depolamaları, suya ihtiyaç duyduklarını gösterir.'],['Dikenlerin kaktüse hiçbir yararı yoktur.','Dikenler su kaybını azaltır ve kaktüsü korur.']]],
+ ['🌙','Ay','Ay kendi ışığını üretmez. Güneş’ten gelen ışığı yansıttığı için parlak görünür. Ay’da nefes alacak hava yoktur. Bu yüzden oraya giden astronotlar özel giysiler giymiştir.',['Ay’ı parlak görmemizin nedeni Güneş’tir.','Ay’da nefes alacak hava yoktur.','Ay’a giden insanlar olmuştur.','Astronotların Ay’da özel giysiye ihtiyacı vardır.'],[['Ay, Güneş gibi kendi ışığını üretir.','Ay yalnızca Güneş’in ışığını yansıtır.'],['Ay’da özel giysi olmadan rahatça nefes alınır.','Metinde Ay’da hava olmadığı yazıyor.']]],
+ ['🐝','Bal arıları','Bal arıları çiçekten çiçeğe konarak bal özü toplar. Bu sırada çiçek tozlarını da taşırlar. Böylece birçok bitkinin meyve ve tohum yapmasına yardım ederler. Yeni çiçekler bulan arı, dans ederek yerini arkadaşlarına anlatır.',['Arılar çiçek tozlarını taşır.','Arılar bazı bitkilerin meyve yapmasına yardım eder.','Arılar birbirleriyle haberleşebilir.','Bal arıları çiçeklerden bal özü toplar.'],[['Arıların bitkilere hiçbir yararı yoktur.','Çiçek tozlarını taşıyarak bitkilere yardım ederler.'],['Arı, bulduğu çiçekleri arkadaşlarına anlatamaz.','Metinde dans ederek anlattığı yazıyor.']]]],
+ [['🦇','Yarasalar','Yarasalar genellikle gece uçar. Birçok yarasa uçarken çok ince sesler çıkarır. Bu sesler bir ağaca ya da böceğe çarpıp geri döner. Yarasa dönen sesi dinleyerek önünde ne olduğunu anlar. İnsanlar bu seslerin çoğunu duyamaz. Yarasalar kör de değildir, gözleri görür.',['Yarasalar karanlıkta seslerden yararlanabilir.','İnsan kulağı her sesi duyamaz.','Yarasalar böceklerin yerini dinleyerek bulabilir.','Yarasaların gözleri görür.'],[['Yarasalar kör oldukları için gece uçar.','Metinde yarasaların görebildiği yazıyor.'],['Yarasa, önündeki ağacı anlamak için sesten yararlanamaz.','Yarasa, çarpıp dönen sesi dinler.']]],
+ ['♻️','Camın yolculuğu','Boş cam şişeler toplanır, kırılır ve eritilir. Eriyen camdan yeni şişeler yapılır. Bu işlem defalarca tekrarlanabilir. Böylece doğadan daha az ham madde alınır. Doğaya atılan cam ise çok uzun yıllar yok olmaz.',['Eski bir şişe yeni bir şişeye dönüşebilir.','Cam birçok kez geri dönüştürülebilir.','Geri dönüşüm doğayı korumaya yardım eder.','Camı doğaya atmak uzun süren bir kirliliğe yol açar.'],[['Cam yalnızca bir kez geri dönüştürülebilir.','Metinde işlemin defalarca tekrarlanabildiği yazıyor.'],['Doğaya atılan cam birkaç ayda yok olur.','Metinde çok uzun yıllar yok olmadığı yazıyor.']]],
+ ['🐧','İmparator penguenleri','İmparator penguenleri çok soğuk olan Antarktika’da yaşar. Kışın birbirlerine sokulup kalabalık bir grup oluştururlar. Dışta kalıp üşüyenler sırayla ortaya geçer. Penguenlerin kanatları uçmaya değil, yüzmeye yarar.',['Birbirine sokulmak penguenlerin ısınmasına yardım eder.','Penguenler soğuğa karşı yardımlaşır.','Üşüyen penguen grubun ortasında ısınabilir.','Penguenler yüzerken kanatlarını kullanır.'],[['Penguenler kanatlarıyla uzun yollar uçar.','Kanatları uçmaya değil, yüzmeye yarar.'],['Dıştaki penguenler bütün kış hep dışta kalır.','Metinde sırayla ortaya geçtikleri yazıyor.']]],
+ ['🦖','Fosiller','Fosiller, çok eskiden yaşamış canlıların taşlaşmış kalıntıları ya da izleridir. Bilim insanları bir dişin şekline bakıp hayvanın ne yediğini tahmin edebilir. Ayak izleri, hayvanın nasıl yürüdüğünü anlatabilir. Ama canlıların çoğu hiç fosil bırakmamıştır.',['Ayak izi de fosil olabilir.','Bir diş, hayvanın beslenmesi hakkında ipucu verir.','Fosiller geçmişteki canlıları tanımamıza yardım eder.','Fosili bulunmayan canlılar da yaşamış olabilir.'],[['Eskiden yaşamış her canlının fosili vardır.','Metinde canlıların çoğunun fosil bırakmadığı yazıyor.'],['Ayak izleri hayvan hakkında hiçbir bilgi vermez.','Ayak izleri hayvanın nasıl yürüdüğünü anlatabilir.']]]],
+ [['🐙','Ahtapotlar','Ahtapotun üç kalbi vardır. Derisinin rengini ve desenini hızla değiştirebilir. Böylece hem düşmanlarından saklanır hem de avına fark edilmeden yaklaşır. Kollarındaki vantuzlarla dokunduğu şeyin tadını da alabilir.',['Renk değiştirmek ahtapotun avlanmasını kolaylaştırır.','Ahtapot, kollarıyla dokunarak tat alabilir.','Ahtapotun kalp sayısı insanınkinden fazladır.','Renk değiştirmek ahtapotu düşmanlarından korur.'],[['Ahtapot yalnızca düşmanından kaçarken renk değiştirir.','Avına yaklaşırken de renk değiştirir.'],['Renk değiştirebilen tek hayvan ahtapottur.','Metinde başka hayvanlardan söz edilmiyor; böyle bir sonuç çıkarılamaz.']]],
+ ['🌧️','Suyun yolculuğu','Güneş, denizleri ve gölleri ısıtır. Suyun bir kısmı buharlaşıp gökyüzüne yükselir. Yukarıda soğuyan buhar küçük su damlacıklarına dönüşür ve bulutları oluşturur. Damlalar büyüyünce yağmur olarak yere iner. Bu yolculuk hep yeniden başlar.',['Bulutların oluşmasında Güneş’in de payı vardır.','Su, doğada hâl değiştirir.','Bugün yağan su, daha önce bir gölde bulunmuş olabilir.','Soğuyan su buharı damlacıklara dönüşebilir.'],[['Yağmur yağdıktan sonra suyun yolculuğu tamamen biter.','Metinde yolculuğun hep yeniden başladığı yazıyor.'],['Buharlaşan suyun tamamı denizlerden gelir.','Metinde göllerin de adı geçiyor.']]],
+ ['🌱','Köpeğin tüyündeki sır','Bir mühendis, yürüyüşten dönünce köpeğinin tüylerine yapışan dikenli bitki tohumlarını inceledi. Tohumların ucunda minik kancalar vardı. Bu kancalardan esinlenip ayakkabılarda kullandığımız cırt cırtlı bandı icat etti.',['Doğayı incelemek yeni icatlara yol açabilir.','Cırt cırtlı bantta kanca fikrinden yararlanılmıştır.','Bazı tohumlar hayvanların tüylerine tutunabilir.','Mühendisin merakı bir icatla sonuçlanmıştır.'],[['Bütün icatlar doğaya bakılarak yapılmıştır.','Metin yalnızca bir icadı anlatıyor; bütün icatlar için bunu söyleyemeyiz.'],['Cırt cırtlı bantlar bitki tohumlarından üretilir.','Tohumlar yalnızca fikir vermiştir.']]],
+ ['🦔','Kış uykusu','Bazı hayvanlar kışın yiyecek bulmakta zorlandığı için kış uykusuna yatar. Kirpi bunlardan biridir. Kış uykusunda kalp atışı ve solunumu yavaşlar, vücudu daha az enerji harcar. Kirpi bu sırada, sonbaharda vücudunda biriktirdiği yağı kullanır.',['Sonbaharda iyi beslenmek kirpinin kışı geçirmesine yardım eder.','Kış uykusundaki kirpi daha yavaş nefes alır.','Kış uykusu enerji harcamayı azaltır.','Kış uykusunda da kirpinin kalbi atar.'],[['Kış uykusundaki kirpi hiç nefes almaz.','Solunumu durmaz, yalnızca yavaşlar.'],['Bütün hayvanlar kış uykusuna yatar.','Metinde “bazı hayvanlar” yazıyor.']]]]];
+const DUY=[['Köstebek','🐾','Gözlerim az görür. Toprağın altında yiyeceğimi koklayarak bulurum.','Köstebek yiyecek ararken burnundan yararlanır.','Köstebek yiyeceğini uzaktan görerek bulur.'],['Kartal','🦅','Çok yükseklerden yerdeki küçücük bir tavşanı görürüm.','Kartalın görme duyusu çok güçlüdür.','Kartal, avını yüksekten göremez.'],
+ ['Baykuş','🦉','Karanlıkta, farenin çıkardığı en küçük sesi bile duyarım.','Baykuş, avını sesinden bulabilir.','Baykuş karanlıkta hiçbir ses duymaz.'],['Yılan','🐍','Dilimi dışarı çıkarıp havadaki kokuları toplarım.','Yılanın dili, koku almasına yardım eder.','Yılanın dili koku almada hiçbir işe yaramaz.'],
+ ['Kedi','🐱','Karanlıkta bıyıklarım bir yere değince önümde engel olduğunu anlarım.','Kedinin bıyıkları çevresini tanımasına yardım eder.','Kedinin bıyıkları yalnızca süs içindir.'],['Köpek','🐶','İz sürerken burnumu yerden hiç ayırmam.','Köpek iz sürerken koklama duyusunu kullanır.','Köpek izleri yalnızca kulaklarıyla bulur.'],
+ ['Kelebek','🦋','Bir yaprağa konunca tadını ayaklarımla alırım.','Kelebek, ayaklarıyla tat alabilir.','Kelebek konduğu yaprağın tadını alamaz.'],['Yunus','🐬','Çıkardığım seslerin yankısını dinleyip balıkları bulurum.','Yunus, balıkları bulurken sesten yararlanır.','Yunus, balıkları bulurken sesi hiç kullanmaz.']];
+const DGEN=[['Bu hayvanların hepsinin en güçlü duyusu görmedir.','Her birinin güçlü duyusu farklı: biri koklar, biri dinler.'],['Duyuları güçlü olan bir hayvan, avını her seferinde kesinlikle yakalar.','Güçlü duyu işi kolaylaştırır ama “kesinlikle” diyebileceğimiz bir bilgi yok.'],['Bütün hayvanlar aynı duyuyu aynı şekilde kullanır.','Konuşmalarda her hayvan duyusunu farklı kullanıyor.']];
+// [öğrencinin sözü, doğru yorum, yanlış yorum, neden]  # = isim
+const YOR=[['Kaşık sert olduğu için pürüzlü olmalı.','#, sert maddelerin pürüzsüz de olabileceğini bilmiyor.','# haklı; sert olan her madde pürüzlüdür.','Çelik kaşık ya da cam serttir ama pürüzsüzdür.'],['Lastiği çekince uzuyor, bırakınca eski hâline dönüyor. Demek ki esnek.','#, esnekliği doğru açıklamış.','# yanılıyor; lastik esnek değildir.','Uzayıp eski hâline dönen madde esnektir.'],['Cam bardak düşünce parçalanır, yani kırılgandır.','#, kırılgan maddeye doğru örnek vermiş.','# yanılıyor; cam kırılgan değildir.','Düşünce parçalanan maddelere kırılgan deriz.'],
+ ['Oyun hamuru yumuşak olduğu için esnektir.','#, her yumuşak maddenin esnek olmadığını bilmiyor.','# haklı; yumuşak olan her madde esnektir.','Hamur ezilince eski hâline dönmez; yumuşaktır ama esnek değildir.'],['Kum, kovanın şeklini aldı. O zaman kum sıvıdır.','#, kum tanelerinin katı olduğunu gözden kaçırmış.','# haklı; kum sıvı bir maddedir.','Her kum tanesi katıdır.'],['Süt, hangi bardağa koyarsam onun şeklini alıyor.','#, sıvıların bir özelliğini doğru söylemiş.','# yanılıyor; sıvıların hiç değişmeyen bir şekli vardır.','Sıvılar konuldukları kabın şeklini alır.'],
+ ['Kolonyanın kokusu bütün odaya dağıldı.','#, gazların yayılmasına uygun bir örnek vermiş.','#, gazların hiç yayılmadığını gösteren bir örnek vermiş.','Kokunun odaya dağılması, gazların yayıldığını gösterir.'],['Buz, suyun donmuş hâlidir.','#, buz ile suyun ilişkisini doğru biliyor.','# yanılıyor; buzun suyla ilgisi yoktur.','Su donunca buz, buz eriyince su olur.'],['Havayı göremiyorum. O zaman hava madde değildir.','#, gözle görünmeyen maddelerin de olduğunu bilmiyor.','# haklı; yalnızca gördüğümüz şeyler maddedir.','Hava görünmez ama yer kaplar; bir maddedir.'],['Pamuk yumuşaktır ama katıdır.','#, yumuşak katıların da olduğunu biliyor.','# yanılıyor; bütün katılar serttir.','Katı olmak sert olmak demek değildir.']];
+const KATI=['taş','tuz','toz şeker','un','buz','tahta kaşık','kum'],SIVI=['süt','ayran','meyve suyu','çay','zeytinyağı'],GAZ=['hava','su buharı','oksijen'];
+const CARDS=[...KATI.map(m=>[`${up(m[0])+m.slice(1)} hangi hâldedir?`,'Katı',m==='kum'||m==='un'||m==='tuz'||m==='toz şeker'?2:1]),...SIVI.map(m=>[`${up(m[0])+m.slice(1)} hangi hâldedir?`,'Sıvı',1]),...GAZ.map(m=>[`${up(m[0])+m.slice(1)} hangi hâldedir?`,'Gaz',m==='su buharı'?2:1]),
+ ['Hangi hâldeki maddeler ortama yayılır?','Gaz',1],['Hangi hâldeki maddelerin belirli bir şekli vardır?','Katı',1],['Hangi hâldeki maddeler akar ve kabının şeklini alır?','Sıvı',1]];
+
+const FEN={
+  fkuvvet:{name:'Kuvvet dedektifi',desc:'İtme, çekme ve hareket. Hatalı cümleyi yakala.',say:'Her cümleyi oku, gözünde canlandır.',pts:3,tip:'Her cümleyi gözünde canlandır: İtiyor mu, çekiyor mu?',
+    gen(l){return stmQ('kuv',KUV,l,'<p>Öğretmen “Bugünkü konumuz <b>kuvvet ve hareket</b>” dedi. Beş öğrenci birer cümle söyledi.</p>','🛒')}},
+  fhal:{name:'Katı, sıvı, gaz',desc:'Maddenin hâllerini tanı.',say:'Akıyor mu, yayılıyor mu, şekli belli mi?',pts:3,tip:'Katının şekli bellidir, sıvı kabının şeklini alır, gaz yayılır.',
+    gen(l){return stmQ('hal',HAL,l,'<p>Sınıfta <b>maddenin hâlleri</b> konuşuluyor. Beş öğrenci birer cümle söyledi.</p>','🧊')}},
+  fhareket:{name:'Hareket panosu',desc:'Hızlanma, dönme, sallanma… Hangisi eksik?',say:'Her örneği bir hareketle eşleştir.',pts:3,tip:'Her örneğin yanına hareketinin adını yaz; adı geçmeyeni bul.',
+    gen(l){const H=Object.keys(HRK);
+      if(l<3){const miss=pick(H),o=H.filter(h=>h!==miss),ex=o.map(h=>[pick(HRK[h]),h]);if(l===2)take(o,2).forEach(h=>ex.push([pick(HRK[h].filter(e=>!ex.some(x=>x[0]===e))),h]));const E=shuf(ex);
+        return{stem:tq('<p>Öğrenciler hareket çeşitlerine örnek yazıp panoya astı. Ama bir hareket çeşidini unuttular.</p>',`<ul class="pano">${E.map(e=>`<li>${e[0]}</li>`).join('')}</ul>`,'Hangi hareket çeşidine örnek <u>verilmemiştir</u>?'),o:'t',...five(miss,o),why:E.map(e=>`${e[0]}: ${e[1]}.`).join(' ')+` ${up(miss[0])+miss.slice(1)} yok.`,chk:{E,miss}}}
+      const bad=pick(H),ex=pick(HRK[bad]),w=pick(HBAD[bad]),f=(e,h)=>`${e} → <b>${h}</b>`;
+      return{stem:tq('<div class="fhead"><span class="emo">🎡</span><div><p>Öğrenciler günlük hayattan örnekleri hareket çeşitleriyle eşleştirdi. Bir eşleştirmede hata var.</p></div></div>','','Hangi eşleştirme <u>yanlıştır</u>?'),o:'L',...five(f(ex,w),H.filter(h=>h!==bad).map(h=>f(pick(HRK[h]),h)),TL),why:`${ex}: doğrusu ${bad}.`,chk:{ex,w,bad}}}},
+  fozel:{name:'Madde kartları',desc:'Sert mi, esnek mi, kırılgan mı?',say:'Maddeye dokunduğunu düşün. Nasıl hissederdin?',pts:4,tip:'Esnek: çekince uzar, bırakınca eski hâline döner. Kırılgan: düşünce parçalanır.',
+    gen(l){const inv=l===3&&rnd(2),nm=kids(5),ms=fresh('mad',MK,5,x=>x),k=rnd(5),n=l===1?1:2;
+      const R=ms.map((m,i)=>{const[T,F]=MAD[m],bad=(i===k)!==!!inv;if(!bad)return{m,p:take(T,n),bad};const f=pick(F);return{m,p:n===1?[f]:shuf([f,pick(T.filter(t=>OPP[t]!==f))]),bad,f}});
+      const v=R.map((r,i)=>`<b>${nm[i]}:</b> ${r.m} → ${r.p.join(', ')}`),a=R[k],q={opts:v.map(x=>({html:TL(x)})),ans:k,vals:v};
+      return{stem:tq(`<p>Beş öğrenci birer madde kartı çekti ve maddenin ${n===1?'bir özelliğini':'iki özelliğini'} söyledi.</p>`,`<div class="defs"><div><b>Esnek</b>Çekince uzar, bırakınca eski hâline döner.</div><div><b>Kırılgan</b>Düşünce ya da çarpınca parçalanır.</div><div><b>Pürüzlü</b>Dokununca yüzeyi düz gelmez.</div></div>`,inv?'Hangi öğrencinin söylediği <u>tamamen doğrudur</u>?':'Hangi öğrenci <u>hata yapmıştır</u>?'),o:'L',...q,
+        why:inv?`${a.m} için ${a.p.join(' ve ')} doğrudur. Ötekilerin her birinde bir hata var; örneğin ${R[(k+1)%5].m.toLocaleLowerCase('tr')} ${R[(k+1)%5].f} değildir.`:`${a.m} ${a.f} değildir. Bu madde için şunları söyleyebilirdi: ${MAD[a.m][0].join(', ')}.`,chk:{R,inv:!!inv}}}},
+  ftablo:{name:'Gizemli maddeler',desc:'Tablodaki ipuçlarından maddeyi tanı.',say:'Her harfin işaretlerini oku, sonra maddeyi düşün.',pts:4,tip:'Her harfin satırındaki ✓ işaretlerini sırayla oku, verilen örnekle karşılaştır.',
+    gen(l){const V=take(Object.keys(VEC),5),L=['K','L','M','N','P'],k=rnd(5),ot=Object.keys(VEC).filter(v=>v!==V[k]&&(l===1?vdif(v,V[k])>=4:l===2?vdif(v,V[k])>=2:vdif(v,V[k])<=2));if(!ot.length)return this.gen(l);
+      const w=pick(ot),used=new Set,ex=V.map((v,i)=>{const c=VEC[i===k?w:v].filter(x=>!used.has(x));if(!c.length)return null;const x=pick(c);used.add(x);return x});if(ex.includes(null))return this.gen(l);
+      const v=L.map((x,i)=>`${x}: ${ex[i]}`),P=(z)=>PR.filter((_,i)=>z[i]==='1');
+      return{stem:tq('<p>Beş maddenin adı gizlendi. Tabloda bu maddelerin özellikleri ✓ ile gösteriliyor. Sonra her harf için bir örnek verildi.</p>',`<table class="tt"><thead><tr><th></th>${PR.map(p=>`<th>${p}</th>`).join('')}</tr></thead><tbody>${V.map((z,i)=>`<tr><th>${L[i]}</th>${[...z].map(c=>`<td>${c==='1'?'✓':''}</td>`).join('')}</tr>`).join('')}</tbody></table>`,'Hangi harf için verilen örnek <u>yanlıştır</u>?'),o:'t',opts:v.map(x=>({html:TL(x)})),ans:k,vals:v,
+        why:`${L[k]} satırı: ${P(V[k]).join(', ')}. Ama ${ex[k]} ${P(w).join(', ')} bir maddedir.`,chk:{V,ex,k}}}},
+  fmetin:{name:'Oku ve düşün',desc:'Kısa bilim metnini oku, sonucu çıkar.',say:'Metni iki kez oku. Cevap metnin içinde gizli.',pts:4,tip:'Her şık için metinde bir cümle ara. Metinde olmayan ya da ters olan söylenemez.',
+    gen(l){const m=fresh('met',l===1?MET[0]:MET[l-1].concat(MET[l-2]),1,x=>x[1])[0],u=fresh('u'+m[1],m[4],1)[0];
+      return{stem:tq(`<div class="fhead"><span class="emo">${m[0]}</span><h3>${m[1]}</h3></div><p>${m[2]}</p>`,'','Bu metne göre hangisi <u>söylenemez</u>?'),o:'L',...five(u[0],m[3],TL),why:u[1],chk:{u:u[0]}}}},
+  fduyu:{name:'Duyu yapbozu',desc:'Her cümleyi doğru duyu organına yerleştir.',say:'Bu işi hangi organımız yapıyor?',pts:5,tip:'Önce emin olduğun cümleyi yerleştir, uymayan şıkları ele.',
+    gen(l){const o=take(ON,4),c=shuf(o).map(x=>[x,pick(l===3?ORG[x][3]:ORG[x][1+(l===2?rnd(2):0)])]),ans=o.map(x=>c.findIndex(y=>y[0]===x)+1);const ds=[];for(let i=0;i<40;i++)ds.push(i<4?(()=>{const a=ans.slice(),[p,q]=take([0,1,2,3],2);[a[p],a[q]]=[a[q],a[p]];return a})():shuf(ans));
+      return{stem:tq(`<p>Yapbozun her parçasına, o organla ilgili cümlenin <b>numarası</b> yazılacak.</p><ol class="nums">${c.map(x=>`<li>${x[1]}</li>`).join('')}</ol>`,`<div class="puz">${o.map((x,i)=>`<div style="background:${TINT[i]}"><span class="emo">${ORG[x][0]}</span><b>${x}</b></div>`).join('')}</div>`,'Yapboz tamamlanınca hangi görünüm oluşur?'),o:'f z',...five(ans,ds,a=>`<div class="puz mini4">${a.map((n,i)=>`<div style="background:${TINT[i]}"><b>${n}</b></div>`).join('')}</div>`),
+        why:o.map((x,i)=>`${up(x[0])+x.slice(1)}: ${ans[i]}.`).join(' '),chk:{o,c}}}},
+  fbasamak:{name:'Duyu merdiveni',desc:'Basamaklardaki sıralama kuralını bul.',say:'Her basamağın yanına organın adını yaz. Kural ne?',pts:5,tip:'Her basamağın hangi organı anlattığını yaz; sıra kendini tekrar eder.',
+    gen(l){const p=l===1?2:l===2?3:4,n=l===1?6:7,ps=take(ON,p),S={};ps.forEach(o=>S[o]=shuf(ORG[o][2]));
+      const seq=range(0,n-1).map(i=>ps[i%p]),mi=pick(range(1,n-2).filter(i=>i-p>=0||i+p<n)),used={},tx=seq.map(o=>S[o][used[o]=(used[o]??-1)+1]),A=tx[mi],a=seq[mi];if(tx.includes(undefined))return this.gen(l);
+      const wr=ON.filter(o=>o!==a).flatMap(o=>ORG[o][2]).filter(t=>!tx.includes(t));
+      return{stem:tq('<p>Merdivende duyu organlarımızın sağlığı için kurallar yazıyor. Kuralların anlattığı organlar <b>belli bir sırayla tekrar ediyor</b>. 1. basamaktan yukarı doğru çık.</p>',`<ol class="mer">${tx.map((t,i)=>[t,i]).reverse().map(([t,i])=>`<li style="margin-right:${i*(n>6?7:9)}px"><b>${i+1}</b>${i===mi?'<i>?</i>':t}<em class="sol">${ORG[seq[i]][0]}</em></li>`).join('')}</ol>`,`“?” olan ${mi+1}. basamağa hangisi yazılabilir?`),o:'L',...five(A,shuf(wr),TL),why:`Aşağıdan yukarıya sıra: ${seq.join(', ')}. “?” yerinde ${a} ile ilgili bir kural olmalı.`,chk:{seq,mi,p}}}},
+  fsinif:{name:'Hayvanları ayır',desc:'Memeli mi, omurgasız mı? Numaraları bul.',say:'Omurgası var mı? Yavrusunu sütle besliyor mu?',pts:5,tip:'Memeliler yavrularını sütle besler. Omurgasızların vücudunda omurga yoktur.',
+    gen(l){const n=l===1?6:9,pk=(c,k)=>{const h=take(ANI[c].filter(a=>TRK[c].includes(a.split(' ').slice(0,-1).join(' '))),l===1?0:Math.min(k,2));return[...h,...take(ANI[c].filter(a=>!h.includes(a)&&(l>1||!TRK[c].includes(a.split(' ').slice(0,-1).join(' ')))),k-h.length)].map(a=>[a,c])};
+      const a=2+rnd(l===1?2:3),b=l===1?2:2+rnd(3),A=shuf([...pk('omurgasız',a),...pk('memeli',b),...pk('diğer',n-a-b)]),nu=c=>A.map((x,i)=>x[1]===c?i+1:0).filter(Boolean),N=x=>x[0].split(' ').slice(0,-1).join(' ');
+      const err=c=>{const s=nu(c),oth=A.map((x,i)=>i+1).filter(i=>!s.includes(i));return(rnd(3)?[...s,pick(oth)]:rnd(2)&&s.length>2?s.filter(x=>x!==s[rnd(s.length)]).slice(0,s.length-1):[...s.slice(1),pick(oth)]).sort((x,y)=>x-y)};
+      const fig=`<div class="agrid">${A.map((x,i)=>`<div><i>${i+1}</i><span class="emo">${x[0].split(' ').pop()}</span><b>${N(x)}</b></div>`).join('')}</div>`,ex=`Omurgasızlar: ${A.filter(x=>x[1]==='omurgasız').map(N).join(', ')} (${nu('omurgasız').join(', ')}). Memeliler: ${A.filter(x=>x[1]==='memeli').map(N).join(', ')} (${nu('memeli').join(', ')}).`;
+      if(l<3){const c=pick(['omurgasız','memeli']),ds=[nu(c==='memeli'?'omurgasız':'memeli')];for(let i=0;i<40;i++)ds.push(err(c));const q=five(nu(c),ds.filter(d=>d.length),x=>T1(`<span class="nw">${x.join(' - ')}</span>`));if(!q)return this.gen(l);
+        return{stem:tq('<p>Öğretmen tahtaya hayvanları yazıp numaralandırdı.</p><p>Memeliler yavrularını sütle besler. Omurgasızların vücudunda omurga bulunmaz.</p>',fig,`<u>${c==='memeli'?'Memeli':'Omurgasız'}</u> hayvanların hepsi hangi seçenektedir?`),o:'t',...q,why:ex,chk:{A,c}}}
+      const[X,Y]=kids(2),s=range(1,4).map(()=>!!rnd(2)),cs=['omurgasız','memeli','omurgasız','memeli'],an=s.map((ok,i)=>{let e=nu(cs[i]);if(!ok)do e=err(cs[i]);while(e.join()===nu(cs[i]).join());return e});
+      const d=t=>`<b>${X}:</b> 1. soru ${t[0]?'doğru':'yanlış'}, 2. soru ${t[1]?'doğru':'yanlış'}.<br><b>${Y}:</b> 1. soru ${t[2]?'doğru':'yanlış'}, 2. soru ${t[3]?'doğru':'yanlış'}.`,all=shuf(range(0,15).map(i=>[8,4,2,1].map(b=>!!(i&b)))).sort((p,q)=>p.filter((v,i)=>v!==s[i]).length-q.filter((v,i)=>v!==s[i]).length);
+      return{stem:tq(`<p>Öğretmen iki soru sordu. <b>1. soru:</b> Omurgasızlar hangileri? <b>2. soru:</b> Memeliler hangileri?</p><table class="tt ans"><thead><tr><th></th><th>${X}</th><th>${Y}</th></tr></thead><tbody><tr><th>1. soru</th><td>${an[0].join(', ')}</td><td>${an[2].join(', ')}</td></tr><tr><th>2. soru</th><td>${an[1].join(', ')}</td><td>${an[3].join(', ')}</td></tr></tbody></table>`,fig,'Hangi seçenek öğrencilerin durumunu doğru anlatır?'),o:'L',...five(s,all.filter(x=>String(x)!==String(s)),x=>TL(d(x))),why:ex,chk:{A,an,s}}}},
+  fbalik:{name:'Balık kılçığı',desc:'Görevi mi, sağlığı mı? Doğru yere yaz.',say:'Önce organı bul: Bu bir görev mi, sağlık kuralı mı?',pts:6,tip:'İki şeye bak: Cümle hangi organı anlatıyor? Görevini mi, sağlığını mı?',
+    gen(l){const[a,b]=take(ON,2),sl=[[a,1],[b,1],[a,2],[b,2]],k=rnd(4),A=[k,pick(ORG[sl[k][0]][sl[k][1]])],ds=[];
+      for(let i=0;i<80;i++){const n=rnd(4);let o,t;if(l===1){o=pick(ON.filter(x=>x!==sl[n][0]));t=1+rnd(2)}else{const r=rnd(3);o=r?(r===1?sl[n][0]:[a,b].find(x=>x!==sl[n][0])):pick(ON.filter(x=>x!==a&&x!==b));t=r===1?3-sl[n][1]:r===2?sl[n][1]:1+rnd(2)}const s=pick(ORG[o][t]);if(!ds.some(d=>d[1]===s)&&s!==A[1])ds.push([n,s])}
+      const bx=(x,y,c,t,s)=>`<rect x="${x}" y="${y}" width="104" height="42" rx="10" fill="${c}" stroke="#2a2118" stroke-width="2"/><text x="${x+52}" y="${y+14}" font-size="15" ${FT}>${t}</text><text x="${x+52}" y="${y+31}" font-size="13" ${FT}>${s}</text>`,num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="#b5541d" stroke-width="3"/><text x="${x}" y="${y+1}" font-size="16" ${FT}>${n}</text>`;
+      const fig=`<svg viewBox="0 0 400 216"><path d="M34 108H330M8 80L34 108L8 136M330 74V142L392 108Z" fill="#2a2118" stroke="#2a2118" stroke-width="5" stroke-linejoin="round"/><path d="M8 80L34 108L8 136Z" fill="#fff6e3"/><g stroke="#2a2118" stroke-width="4"><path d="M92 46L128 108M232 46L268 108M92 170L128 108M232 170L268 108"/></g>${bx(40,4,TINT[2],up(a),'görevi')}${bx(180,4,TINT[2],up(b),'görevi')}${bx(40,170,TINT[5],up(a),'sağlığı')}${bx(180,170,TINT[5],up(b),'sağlığı')}${num(110,78,1)}${num(250,78,2)}${num(110,139,3)}${num(250,139,4)}</svg>`;
+      return{stem:tq('<p>Balık kılçığında iki duyu organımız var. Her numaraya, o organın <b>görevi</b> ya da <b>sağlığı</b> ile ilgili bir cümle yazılacak.</p>',fig,'Hangi numara ile cümle <u>doğru eşleşmiştir</u>?'),o:'L',...five(A,ds,x=>TL(`<b>${x[0]+1}:</b> ${x[1]}`)),why:`Organ: ${sl[k][0]}. Cümle ${sl[k][1]===1?'organın görevini anlatıyor':'bir sağlık kuralı'}, yani yeri ${k+1} numara. Öteki şıklarda ya organ ya da başlık uymuyor.`,chk:{sl}}}},
+  fcanli:{name:'Canlıların özellikleri',desc:'Örnekleri canlıların özellikleriyle eşleştir.',say:'Cümlede canlı ne yapıyor? Adını koy!',pts:6,tip:'Önce kesin bildiğin eşleşmeyi bul, onu taşımayan şıkları ele.',
+    gen(l){const n=l===1?4:l===2?5:7,fs=take(Object.keys(CAN),n),c=shuf(fs).map(f=>[f,pick(CAN[f])]),A=fs.map(f=>ROM[c.findIndex(x=>x[0]===f)]),ds=[];for(let i=0;i<60;i++){const a=A.slice();for(let k=0;k<(l===1?2:1+rnd(2));k++){const[p,q]=take(range(0,n-1),2);[a[p],a[q]]=[a[q],a[p]]}ds.push(a)}
+      return{stem:tq(`<p>Cümleler canlıların ortak özelliklerine örnek veriyor.</p><ul class="rlist">${c.map((x,i)=>`<li><b>${ROM[i]}</b>${x[1]}</li>`).join('')}</ul><p class="osr">Özelliklerin sırası: ${fs.map(f=>`<span class="hl">${f}</span>`).join(' ')}</p>`,'',`Bu özelliklerin örnekleri <u>aynı sırayla</u> hangi seçenektedir?`),o:'L k',...five(A,ds,x=>T1(x.join(' – '))),why:fs.map((f,i)=>`${f}: ${A[i]}.`).join(' '),chk:{fs,c}}}},
+  fhayvan:{name:'Hayvanlar anlatıyor',desc:'Konuşmaları oku, söylenemeyecek yorumu bul.',say:'Yorumu, hayvanın kendi sözüyle karşılaştır.',pts:6,tip:'“Hepsi”, “kesinlikle”, “her zaman” gibi sözlere dikkat et.',
+    gen(l){const a=fresh('duy',DUY,3+l,x=>x[0]);let bad,why;if(l===1||(l===2&&rnd(2))){const x=pick(a);bad=x[4];why=`${x[0]} şöyle diyor: “${x[2]}”`}else{const g=pick(DGEN);bad=g[0];why=g[1]}
+      const T=a.filter(x=>x[4]!==bad).map(x=>x[3]);if(T.length<4)T.push('Farklı hayvanların güçlü duyuları farklı olabilir.');
+      return{stem:tq(`<p>Hayvanlar kendilerini anlatıyor:</p><ul class="talks">${a.map(x=>`<li><span class="emo">${x[1]}</span><span><b>${x[0]}:</b> ${x[2]}</span></li>`).join('')}</ul>`,'','Bu sözlere göre hangi yorum <u>yapılamaz</u>?'),o:'L',...five(bad,shuf(T),TL),why,chk:{bad,n:a.length}}}},
+  fetiket:{name:'Etiket bulmacası',desc:'Kalan etiketleri say, şifreyi çöz.',say:'Kaç etiket kullanılmış? Baştakinden kalanı çıkar.',pts:7,tip:'Kullanılan etiket = baştaki − kalan. O özelliği taşıyan madde sayısı da aynı olmalı.',
+    gen(l){const np=l===3?4:3,no=l===1?3:l===2?4:5,flat=Object.entries(VEC).flatMap(([v,a])=>a.filter(x=>!['oyun hamuru','balon','paket lastiği','metal bilye'].includes(x)).map(x=>[x,v]));
+      for(let g=0;g<4000;g++){const O=take(flat,no),P=take(PR,np),cn=P.map(p=>O.filter(o=>o[1][PR.indexOf(p)]==='1').length);if(cn.includes(0)||new Set(cn).size<np)continue;
+        const sh=take(['daire','kare','üçgen','yıldız','kalp','elmas'],np),co=take(CN,np),sy=i=>svg({t:sh[i],c:co[i]}),left=cn.map(()=>1+rnd(3)),ini=cn.map((x,i)=>x+left[i]),ord=shuf(range(0,np-1)),A=range(0,np-1),ds=[];for(let i=0;i<60;i++)ds.push(shuf(A));
+        const q=five(A,ds,x=>`<span class="syms">${x.map(sy).join('')}</span>`);if(!q)continue;
+        const row=(t,a)=>`<tr><th>${t}</th>${ord.map(i=>`<td>${a[i]}</td>`).join('')}</tr>`;
+        return{stem:tq(`<p>Her şekil gizli bir özelliği anlatan etikettir. Özellikler: <b>${P.join(', ')}</b>.</p><p>Her maddenin altına, taşıdığı <b>bütün</b> özelliklerin etiketi birer tane yapıştırıldı.</p>`,`<div class="objs">${O.map(o=>`<div><b>${o[0]}</b>${l===1?`<small>${PR.filter((p,i)=>o[1][i]==='1').join(', ')}</small>`:`<small class="sol">${P.filter(p=>o[1][PR.indexOf(p)]==='1').join(', ')||'—'}</small>`}</div>`).join('')}</div><table class="tt lab"><thead><tr><th></th>${ord.map(i=>`<th>${sy(i)}</th>`).join('')}</tr></thead><tbody>${row('Başta',ini)}${row('Kalan',left)}</tbody></table>`,`Sırasıyla <u>${P.join(', ')}</u> hangi etiketlerdir?`),o:'t y',...q,why:P.map((p,i)=>`${up(p[0])+p.slice(1)} olan ${cn[i]} madde var; ${ini[i]} − ${left[i]} = ${cn[i]} kullanılan etiketle eşleşir.`).join(' '),chk:{O,P,ini,left}}}
+      return this.gen(l)}},
+  foyun:{name:'Dinozor yolu',desc:'Cevapları kontrol et, dinozoru ilerlet.',say:'Önce her cevap doğru mu, ona karar ver.',pts:7,tip:'Her cevabın yanına doğru ya da yanlış yaz, sonra kareleri tek tek say.',
+    gen(l){const f=l===1?3:4,b=l===3?2:1,n=l===1?4:5,ST=['Katı','Sıvı','Gaz'],C=take(CARDS.filter(c=>c[2]<=l),n);let pos=0;const log=[],R=C.map((c,i)=>{const ok=i===0||rnd(100)<62;pos+=ok?f:-b;log.push(pos);return[c[0],ok?c[1]:pick(ST.filter(x=>x!==c[1])),ok]});if(Math.min(...log)<0||pos>18||pos<2||R.every(r=>r[2]))return this.gen(l);
+      let q,ask,why,tar=0,last='';const step=R.map((r,i)=>`${i+1}. cevap ${r[2]?`doğru (+${f})`:`yanlış (−${b})`}`).join(', ');
+      if(l<3){q=nums(pos,[pos+b,pos+f+b,R.filter(r=>r[2]).length*f,pos-f].filter(x=>x>0&&x<21&&x!==pos));if(q.vals.some(x=>x>20))return this.gen(l);ask='Dinozor sonunda kaç numaralı karede olur?';why=`${step}. Dinozor ${log.join(' → ')} yolunu izler.`}
+      else{const need=rnd(2),st=rnd(3),G3=[KATI,SIVI,GAZ],right=pick(G3[st].filter(x=>!C.some(c=>c[0].toLocaleLowerCase('tr').startsWith(x)))||['']);if(!right)return this.gen(l);tar=need?pos+f:pos-b;if(tar>20||tar<1)return this.gen(l);const wr=take(G3.filter((_,i)=>i!==st).flat(),4);q=five(right,wr);last=`<tr><td>${ST[st]} hâldeki bir maddeye örnek ver.</td><td class="un">?</td></tr>`;
+        ask=need?`Dinozorun hediyeye (${tar}. kare) gelmesi için son soruya hangi cevap <u>verilmelidir</u>?`:`Dinozorun hediyeye (${tar}. kare) gelmesi için son soruya hangi cevap <u>verilmemelidir</u>?`;
+        why=`${step}. Dinozor ${pos}. karede. Hediye ${tar}. karede olduğuna göre son cevap ${need?'doğru':'yanlış'} olmalı. ${ST[st]} olan tek şık: ${right}.${need?'':' Bu yüzden onu söylememeli.'}`}
+      const xy=i=>{const r=Math.floor((i-1)/7),k=(i-1)%7;return[(r%2?6-k:k)*44+24,r*46+66]},fig=`<svg viewBox="0 0 316 184"><text x="98" y="24" font-size="15" ${FT}>Başlangıç</text><text x="22" y="24" font-size="30">🦕</text>${range(1,20).map(i=>{const[x,y]=xy(i);return`<rect x="${x-20}" y="${y-20}" width="40" height="40" rx="9" fill="${i===tar?'#ffd54a':TINT[i%8]}" stroke="#6b4212" stroke-width="2"/><text x="${x}" y="${y+1}" font-size="${i===tar?22:17}" ${FT}>${i===tar?'🎁':i}</text>`}).join('')}<g class="sol"><circle cx="${xy(pos)[0]}" cy="${xy(pos)[1]}" r="19" fill="none" stroke="#d5201a" stroke-width="5"/></g></svg>`;
+      return{stem:tq(`<p>Cevap <b>doğruysa</b> dinozor <b>${f} kare ileri</b>, <b>yanlışsa ${b} kare geri</b> gidiyor. Ada’nın cevapları:</p><table class="tt qa"><tbody>${R.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td></tr>`).join('')}${last}</tbody></table>`,fig,ask),o:'t',...q,why,chk:{R:C.map((c,i)=>[c[0],R[i][1]]),f,b,l,tar,last}}}},
+  fyorum:{name:'Kim haklı?',desc:'Öğrencilerin sözlerini değerlendir.',say:'Önce söz doğru mu? Sonra yoruma bak.',pts:7,tip:'Önce öğrencinin sözü doğru mu karar ver, sonra yorumu oku.',
+    gen(l){const S=fresh('yor',l===1?YOR.filter((_,i)=>[0,1,2,5,7,9].includes(i)):YOR,5),nm=kids(5),k=rnd(5),inv=l===3&&rnd(2),F=(t,i)=>t.replace('#',nm[i]),v=S.map((s,i)=>F(s[(i===k)!==!!inv?2:1],i));
+      return{stem:tq(`<p>Öğrenciler maddelerle ilgili düşüncelerini söylüyor. Bazıları haklı, bazıları <b>yanılıyor</b> olabilir.</p><ul class="talks">${S.map((s,i)=>`<li><span class="emo">${KID[nm[i]]}</span><span><b>${nm[i]}:</b> ${s[0]}</span></li>`).join('')}</ul>`,'',`Öğretmenin hangi yorumu <u>${inv?'doğrudur':'yanlıştır'}</u>?`),o:'L',opts:v.map(x=>({html:TL(x)})),ans:k,vals:v,why:S[k][3]+(inv?' Öteki yorumların hepsinde hata var.':''),chk:{inv:!!inv,S:S.map(s=>s[0]),nm}}}}
+};
+for(const k in FEN){FEN[k].ta=true;FEN[k].fen=true;GAMES[k]=FEN[k]}
+const KF=Object.keys(FEN);
+const FCATS=[
+ {id:'f-kuv',n:'Kuvvet ve hareket',e:'🛴',c:'#e85d75',d:'İtme, çekme, hızlanma, dönme.',g:['fkuvvet','fhareket']},
+ {id:'f-duy',n:'Duyu organlarımız',e:'👂',c:'#8a4fd8',d:'Görevleri ve sağlığı.',g:['fduyu','fbasamak','fbalik']},
+ {id:'f-mad',n:'Maddeyi tanıyalım',e:'🧪',c:'#2f6fe0',d:'Özellikleri ve hâlleri.',g:['fhal','fozel','ftablo','fetiket','foyun','fyorum']},
+ {id:'f-can',n:'Canlılar ve okuma',e:'🌱',c:'#2fae5b',d:'Canlıları tanı, metinden sonuç çıkar.',g:['fsinif','fcanli','fhayvan','fmetin']}];
+
 // kayıt: tür başına seviye/doğru/toplam, toplam yıldız
 const SK='bilgeBaykus.v1';
 let st,first=false;try{st=JSON.parse(localStorage.getItem(SK))}catch(e){}
 if(!st){st={};first=true}
 for(const k in GAMES)st[k]=Object.assign({lv:1,c:0,t:0,run:0},st[k]);
-st.stars=st.stars||0;st.modes=st.modes||{};st.tab=st.tab||1;st.tales=st.tales||[];
+st.stars=st.stars||0;st.modes=st.modes||{};st.tab=st.tab||1;st.tales=st.tales||[];st.fen=st.fen||[];
+// bölümler: BİLSEM (1, 2) ve Tales (4 matematik, 5 fen). Eski kodlama sekmesi (3) artık kart
+if(![1,2,4,5].includes(st.tab))st.tab=1;st.sub=Object.assign({b:1,t:4},st.sub);
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}};
 
 const BADGES=[[0,'Meraklı Kâşif'],[10,'Şekil Dedektifi'],[25,'Küp Ustası'],[45,'Bilmece Şampiyonu'],[70,'Bilge Baykuşun Dostu'],[100,'Zekâ Kahramanı']];
@@ -1358,6 +1550,23 @@ const prev={
   tustten:isoFig([[3],[2],[1]],[['#4a8cf0','#ffd24a','#f0524a'],['#f0524a','#4cc274'],['#4a8cf0']],'cb')+'<span class="emo" style="font-size:32px">🐦</span>',
   tseker:'<span class="emo" style="font-size:38px">🏢</span><span class="emo" style="font-size:36px">🍬</span>',
   tmix:'<span class="emo" style="font-size:36px">🎲</span><div class="mini">?</div>',
+  fkuvvet:'<span class="emo" style="font-size:36px">🛒</span><span class="emo" style="font-size:36px">💪</span>',
+  fhal:'<span class="emo" style="font-size:36px">🧊</span><span class="emo" style="font-size:36px">💧</span><span class="emo" style="font-size:36px">💨</span>',
+  fhareket:'<span class="emo" style="font-size:36px">🎡</span><span class="emo" style="font-size:36px">🚲</span><div class="mini">?</div>',
+  fozel:'<span class="emo" style="font-size:36px">🪨</span><span class="emo" style="font-size:36px">🧽</span>',
+  fmetin:'<span class="emo" style="font-size:36px">📖</span><span class="emo" style="font-size:36px">🔎</span>',
+  fduyu:'<span class="emo" style="font-size:36px">👁️</span><span class="emo" style="font-size:36px">👂</span><span class="emo" style="font-size:36px">👃</span>',
+  fbasamak:'<span class="emo" style="font-size:36px">🪜</span><span class="emo" style="font-size:36px">👅</span><div class="mini">?</div>',
+  fsinif:'<span class="emo" style="font-size:36px">🐝</span><span class="emo" style="font-size:36px">🐬</span><div class="mini">?</div>',
+  fbalik:'<span class="emo" style="font-size:36px">🐟</span><span class="emo" style="font-size:36px">✋</span>',
+  fcanli:'<span class="emo" style="font-size:36px">🌱</span><span class="emo" style="font-size:36px">🐣</span>',
+  fhayvan:'<span class="emo" style="font-size:36px">🦉</span><span class="emo" style="font-size:36px">💬</span>',
+  foyun:'<span class="emo" style="font-size:36px">🦕</span><span class="emo" style="font-size:36px">🎁</span>',
+  fyorum:'<span class="emo" style="font-size:36px">👧</span><span class="emo" style="font-size:36px">💬</span><span class="emo" style="font-size:36px">👦</span>',
+  fmix:'<span class="emo" style="font-size:36px">🎲</span><div class="mini">?</div>',
+  fex:'<span class="emo" style="font-size:36px">🧪</span><span class="emo" style="font-size:36px">📝</span>',
+  ftablo:''+'<svg viewBox="0 0 100 80" style="width:76px;height:60px"><rect x="3" y="3" width="94" height="74" rx="8" fill="#fff" stroke="#b5793d" stroke-width="4"/><path d="M3 27H97M3 52H97M35 3V77M66 3V77" stroke="#b5793d" stroke-width="3"/><path d="M43 39l6 6 10-12M74 64l6 6 10-12" fill="none" stroke="#1c8544" stroke-width="5"/></svg>'+'<span class="emo" style="font-size:36px">🧽</span>',
+  fetiket:''+svg({t:'yıldız',c:'sarı'})+svg({t:'kalp',c:'kırmızı'})+'<div class="mini">?</div>',
   tex:'<span class="emo" style="font-size:42px">📝</span>',
   mix:[{t:'kalp',c:'kırmızı'},{t:'ok',c:'mavi',r:90},{t:'elmas',c:'turuncu'}].map(svg).join(''),
   exam:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="38" fill="#fff"/><circle cx="50" cy="54" r="38" fill="none" stroke="#ffd54a" stroke-width="8"/><rect x="42" y="4" width="16" height="10" rx="3" fill="#ffd54a"/><path d="M50 54V30M50 54l16 10" stroke="#1d4aa3" stroke-width="7" stroke-linecap="round"/></svg>'
@@ -1365,7 +1574,7 @@ const prev={
 const lvName=['','Kolay','Orta','Zor'];
 const K1=[...new Set(CATS.flatMap(c=>c.g))],K2=Object.keys(GAMES).filter(k=>GAMES[k].s2),KX=K1.filter(k=>!GAMES[k].cust);
 const lvLabel=k=>{const m=st.modes[k];return m?`Seviye: ${lvName[m]}`:st[k]?`Otomatik · şu an ${lvName[st[k].lv]}`:'Seviye: Otomatik'};
-const MIXN={mix:['Karışık macera','Bütün türlerden karışık 8 soru.'],mix2:['2. aşama karışık','Yedi türden karışık sorular.'],tmix:['Karışık matematik','Bütün Tales türlerinden karışık 8 soru.']};
+const MIXN={mix:['Karışık macera','Bütün türlerden karışık 8 soru.'],mix2:['2. aşama karışık','Yedi türden karışık sorular.'],tmix:['Karışık matematik','Bütün matematik türlerinden karışık 8 soru.'],fmix:['Karışık fen','Bütün fen türlerinden karışık 8 soru.']};
 const EXAM_N=24,EXAM_MS=20*60000;
 st.exams=st.exams||[];
 
@@ -1381,19 +1590,23 @@ function home(){
   const b=badgeOf(st.stars),nb=nextBadge(st.stars),tab=st.tab;
   $('badge').innerHTML=`${starSvg(1)}<span>${b[1]} · ${st.stars} yıldız</span>${nb?`<small>${nb[0]-st.stars} yıldız sonra: ${nb[1]}</small>`:''}`;
   const card=(k,cc)=>{const g=GAMES[k];return`<button class="card" data-k="${k}" style="--cc:${cc}"><div class="pv">${prev[k]}</div><b>${g.name}</b><span>${g.desc}</span><div class="lv">${lvLabel(k)}</div></button>`};
-  const tabs=`<div class="tabs" role="tablist">${[[1,'1. aşama','Tablet sınavı'],[2,'2. aşama','Bire bir'],[4,'Tales','Matematik'],[3,'Kodlama','Robot']].map(([i,a,c])=>`<button role="tab" data-tab="${i}" aria-selected="${tab===i}">${a}<small>${c}</small></button>`).join('')}</div>`;
+  const tales=tab>3,seg=(c,L)=>`<div class="${c}" role="tablist">${L.map(([i,a,d,on])=>`<button role="tab" data-tab="${i}" aria-selected="${on}">${a}<small>${d}</small></button>`).join('')}</div>`;
+  const tabs=seg('tabs two',[[st.sub.b,'🦉 BİLSEM','1. ve 2. aşama',!tales],[st.sub.t,'🏆 Tales','Matematik ve Fen',tales]])+
+    seg('subs',tales?[[4,'📐 Matematik','15 oyun, deneme',tab===4],[5,'🔬 Fen','15 oyun, deneme',tab===5]]:[[1,'1. aşama','Tablet sınavı',tab===1],[2,'2. aşama','Bire bir',tab===2]]);
+  const cats=(C,l)=>`<nav class="chips" aria-label="${l}">${C.map(c=>`<button class="chip" data-go="${c.id}" style="--cc:${c.c}"><i>${c.e}</i>${c.n}</button>`).join('')}</nav>`+
+    C.map((c,i)=>`<section class="cat" id="cat-${c.id}" style="--cc:${c.c}"><div class="cath"><div class="n">${c.e}</div><div><h2>${i+1}. ${c.n}</h2><small>${c.d}</small></div></div><div class="cards">${c.g.map(k=>card(k,c.c)).join('')}</div></section>`).join('');
+  const thero=(ex,mx,nm,rec)=>`<div class="hero"><button class="card tex${ex==='fex'?' fx':''}" data-k="${ex}"><div class="pv">${prev[ex]}</div><b>${nm}</b><span>15 soru, 3 puandan 7 puana. Süre sınırı yok.</span><div class="lv">${rec[0]?`Son deneme: ${rec[0].p} / 75 puan`:'Toplam 75 puan'}</div></button>`+
+    `<button class="card tmix" data-k="${mx}"><div class="pv">${prev[mx]}</div><b>${MIXN[mx][0]}</b><span>${MIXN[mx][1]}</span><div class="lv">${lvLabel(mx)}</div></button></div>`;
   let body;
   if(tab===1)body=`<div class="hero"><button class="card exam" data-k="exam"><div class="pv">${prev.exam}</div><b>Deneme sınavı</b><span>24 soru, 20 dakika. Gerçek sınav gibi.</span>${st.exams[0]?`<div class="lv" style="color:#ffe9a0">Son deneme: ${st.exams[0].c}/${st.exams[0].n}</div>`:''}</button>`+
     `<button class="card mix" data-k="mix"><div class="pv">${prev.mix}</div><b>${MIXN.mix[0]}</b><span>${MIXN.mix[1]}</span><div class="lv">${lvLabel('mix')}</div></button></div>`+
     `<nav class="chips" aria-label="Kategoriler">${CATS.map(c=>`<button class="chip" data-go="${c.id}" style="--cc:${c.c}"><i>${c.e}</i>${c.n}</button>`).join('')}</nav>`+
     CATS.map((c,i)=>`<section class="cat" id="cat-${c.id}" style="--cc:${c.c}"><div class="cath"><div class="n">${c.e}</div><div><h2>${i+1}. ${c.n}</h2><small>${c.d}</small></div></div><div class="cards">${c.g.map(k=>card(k,c.c)).join('')}</div></section>`).join('');
   else if(tab===2)body=`<p class="lead">Psikologla bire bir yapılan değerlendirmedeki soru türlerine alışmak için. Sözel sorularda şıklara bakmadan önce cevabını sesli söylemeyi dene.</p><div class="cards">${K2.map(k=>card(k,'#6c9cf0')).join('')}<button class="card mix2" data-k="mix2" style="--cc:#2f6fe0"><div class="pv">${prev.mix2}</div><b>${MIXN.mix2[0]}</b><span>${MIXN.mix2[1]}</span><div class="lv">${lvLabel('mix2')}</div></button></div>`;
-  else if(tab===4)body=`<h2 class="subj">📐 Matematik <small>Tales yarışmasındaki soru tarzlarına hazırlık</small></h2><div class="hero"><button class="card tex" data-k="tex"><div class="pv">${prev.tex}</div><b>Tales denemesi</b><span>15 soru, 3 puandan 7 puana. Süre sınırı yok.</span>${st.tales[0]?`<div class="lv">Son deneme: ${st.tales[0].p} / 75 puan</div>`:'<div class="lv">Toplam 75 puan</div>'}</button>`+
-    `<button class="card tmix" data-k="tmix"><div class="pv">${prev.tmix}</div><b>${MIXN.tmix[0]}</b><span>${MIXN.tmix[1]}</span><div class="lv">${lvLabel('tmix')}</div></button></div>`+
-    `<nav class="chips" aria-label="Tales konuları">${TCATS.map(c=>`<button class="chip" data-go="${c.id}" style="--cc:${c.c}"><i>${c.e}</i>${c.n}</button>`).join('')}</nav>`+
-    TCATS.map((c,i)=>`<section class="cat" id="cat-${c.id}" style="--cc:${c.c}"><div class="cath"><div class="n">${c.e}</div><div><h2>${i+1}. ${c.n}</h2><small>${c.d}</small></div></div><div class="cards">${c.g.map(k=>card(k,c.c)).join('')}</div></section>`).join('')+
+  else if(tab===4)body=thero('tex','tmix','Matematik denemesi',st.tales)+cats(TCATS,'Matematik konuları')+
     `<section class="cat" style="--cc:#13a3a3"><div class="cath"><div class="n">🔥</div><div><h2>Isınma</h2><small>Bildiğin oyunlardan ikisi buraya da iyi gelir (4 şıklı).</small></div></div><div class="cards">${['cube','num'].map(k=>card(k,'#13a3a3')).join('')}</div></section>`;
-  else body=`<p class="lead">Komut bloklarıyla robotu hedefe götür. Sıralama, döngü, koşul ve fonksiyon gibi kodlamanın temel fikirlerini oyunla öğren.</p><div class="cards"><a class="card robo" href="https://marufkilic.github.io/robot-kodlama/" style="--cc:#2fae5b"><div class="pv"><span class="emo" style="font-size:44px">🤖</span><span class="emo" style="font-size:30px">➡️</span><span class="emo" style="font-size:34px">⭐</span></div><b>Robot kodlama</b><span>Döngüler, koşullar, fonksiyonlar. 53 bölüm.</span><div class="lv">Ayrı sayfada açılır</div></a></div>`;
+  else body=thero('fex','fmix','Fen denemesi',st.fen)+cats(FCATS,'Fen konuları');
+  body+=`<section class="cat more" style="--cc:#2fae5b"><div class="cath"><div class="n">🤖</div><div><h2>Başka bir macera</h2><small>Kodlama öğrenmek istersen.</small></div></div><div class="cards"><a class="card robo" href="https://marufkilic.github.io/robot-kodlama/" style="--cc:#2fae5b"><div class="pv"><span class="emo" style="font-size:44px">🤖</span><span class="emo" style="font-size:30px">➡️</span><span class="emo" style="font-size:34px">⭐</span></div><b>Robot kodlama</b><span>Döngüler, koşullar, fonksiyonlar. 53 bölüm.</span><div class="lv">Ayrı sayfada açılır</div></a></div></section>`;
   $('cards').innerHTML=tabs+body;
 }
 function openSheet(k){
@@ -1405,14 +1618,15 @@ function openSheet(k){
 }
 function closeSheet(){$('sheet').classList.add('hidden')}
 
-function start(k,m=0){stopTimers();G={k,m,n:TALES[k]?5:8,i:0,res:[],lock:false};$('clock').classList.add('hidden');show('game');next()}
+function start(k,m=0){stopTimers();G={k,m,n:GAMES[k]?.ta?5:8,i:0,res:[],lock:false};$('clock').classList.add('hidden');show('game');next()}
 const LET='ABCDE';
 const optCls=q=>'opts'+(q.opts.length===5?' five':'')+(q.o?' ta '+q.o:'');
 const optIn=(s,i,o)=>(o?`<i class="lt">${LET[i]}</i>`:'')+svg(s);
-function introTales(){stopTimers();show('introT');say(`Tales denemesine hazır mısın ${NAME}? Acele yok, her soruyu sakin sakin oku.`)}
+let exF=false; // açılan deneme fen mi?
+function introTales(f){exF=f===true;stopTimers();$('txT').textContent=exF?'Tales fen denemesi':'Tales matematik denemesi';$('txL').textContent=exF?'Acele etme. “Yanlıştır”, “söylenemez” gibi altı çizili sözlere dikkat et.':'Yanında kâğıt kalem olsun!';show('introT');say(`${exF?'Fen':'Matematik'} denemesine hazır mısın ${NAME}? Acele yok, her soruyu sakin sakin oku.`)}
 function startTales(){
-  stopTimers();const plan=TEX.flatMap(([p,l])=>shuf(KT.filter(k=>TALES[k].pts===p)).map(k=>({k,l,p})));
-  G={k:'tex',exam:true,tales:true,plan,n:plan.length,i:0,res:[],log:[],lock:false,t0:Date.now()};
+  stopTimers();const plan=TEX.flatMap(([p,l])=>shuf((exF?KF:KT).filter(k=>GAMES[k].pts===p)).map(k=>({k,l,p})));
+  G={k:exF?'fex':'tex',fen:exF,exam:true,tales:true,plan,n:plan.length,i:0,res:[],log:[],lock:false,t0:Date.now()};
   $('clock').classList.remove('hidden');show('game');next();
 }
 function talesNext(){                                // seçim kesinleşir; boş da geçilebilir
@@ -1423,8 +1637,8 @@ function talesNext(){                                // seçim kesinleşir; boş
 function finishTales(){
   if(G.done)return;G.done=true;stopTimers();$('clock').classList.add('hidden');
   const p=sum(G.plan.map((x,i)=>G.res[i]?x.p:0)),c=G.res.filter(Boolean).length,bl=G.log.filter(x=>x.pick===null).length,n=p>=60?3:p>=40?2:p>=15?1:0;
-  st.tales.unshift({d:new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),p,c,b:bl,s:Math.round((Date.now()-G.t0)/1000),w:G.plan.filter((x,i)=>!G.res[i]).map(x=>x.k)});
-  st.tales=st.tales.slice(0,30);const nb=giveStars(n);
+  const RC=G.fen?'fen':'tales';st[RC].unshift({d:new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),p,c,b:bl,s:Math.round((Date.now()-G.t0)/1000),w:G.plan.filter((x,i)=>!G.res[i]).map(x=>x.k)});
+  st[RC]=st[RC].slice(0,30);const nb=giveStars(n);
   $('resT').textContent=`${p} / 75 puan`;
   $('resS').textContent=`${n===3?`Muhteşem ${NAME}!`:n===2?`Çok iyi ${NAME}!`:n===1?`Güzel çalıştın ${NAME}!`:`Her deneme seni güçlendirir ${NAME}!`} 15 sorudan ${c} tanesini doğru bildin${bl?`, ${bl} soruyu boş bıraktın`:''}.`;
   $('bk').innerHTML=G.plan.map((x,i)=>`<div><span>${i+1}. ${GAMES[x.k].name}</span><b style="color:${G.res[i]?'#1c8544':'#b3261e'}">${G.res[i]?'✓':G.log[i].pick===null?'boş':'✗'} ${G.res[i]?x.p:0} / ${x.p}</b></div>`).join('');
@@ -1446,10 +1660,10 @@ function tick(){
   if(rem<=0&&G.exam)finishExam(true);
 }
 // karışık turda aynı tür üst üste gelmesin
-function pickT(){G.used=G.used||[];const k=pick(KT.filter(x=>!G.used.includes(x)));G.used.push(k);return k}
+function pickT(K){G.used=G.used||[];const k=pick(K.filter(x=>!G.used.includes(x)));G.used.push(k);return k}
 function next(){
   if(G.i>=G.n)return G.tales?finishTales():G.exam?finishExam(false):finish();
-  const k=G.exam?G.plan[G.i].k:G.k==='mix'?pick(K1):G.k==='mix2'?pick(K2):G.k==='tmix'?pickT():G.k,g=GAMES[k],q=g.gen(G.exam?G.plan[G.i].l:(G.m||st[k].lv));
+  const k=G.exam?G.plan[G.i].k:G.k==='mix'?pick(K1):G.k==='mix2'?pick(K2):G.k==='tmix'?pickT(KT):G.k==='fmix'?pickT(KF):G.k,g=GAMES[k],q=g.gen(G.exam?G.plan[G.i].l:(G.m||st[k].lv));
   $('fb').innerHTML='';$('owl').style.transform='';
   if(q.custom)q.custom.q={say:q.say||g.say};
   G.q={...q,kind:k};G.lock=false;quitArmed=false;G.sel=null;
@@ -1543,17 +1757,17 @@ function parent(){
   const rows=a=>a.map(([k,g])=>{const s=st[k],p=s.t?Math.round(100*s.c/s.t):0;
     return`<div class="stat" style="margin-bottom:12px"><b>${g.name}</b><div class="meter"><i style="width:${p}%"></i></div><em>%${p} · ${s.t} soru</em><span class="note" style="grid-column:1/-1;margin-top:-6px">Şu anki seviye: ${lvName[s.lv]}${s.t>=6&&p<60?' — bu türde biraz daha pratik iyi gelir.':''}</span></div>`}).join('');
   const E=Object.entries(GAMES);
-  $('stats').innerHTML=rows(E.filter(x=>!x[1].ta))+'<h3 style="margin:18px 0 10px">Tales · Matematik</h3>'+rows(E.filter(x=>x[1].ta))+
+  $('stats').innerHTML='<h3 style="margin:0 0 10px">BİLSEM</h3>'+rows(E.filter(x=>!x[1].ta))+'<h3 style="margin:18px 0 10px">Tales · Matematik</h3>'+rows(E.filter(x=>x[1].ta&&!x[1].fen))+'<h3 style="margin:18px 0 10px">Tales · Fen</h3>'+rows(E.filter(x=>x[1].fen))+
     `<p style="margin:0;font-weight:700">Toplam yıldız: ${st.stars} · Rozet: ${badgeOf(st.stars)[1]}</p>`;
   const weak=e=>Object.entries(e.by||{}).filter(([,b])=>b.c<b.t-1).map(([k])=>GAMES[k]?.name).filter(Boolean).join(', ')||'—';
-  $('exams').innerHTML=`<h3 style="margin:8px 0 4px">Deneme sınavları</h3>`+(st.exams.length?`<div class="scroll"><table class="ex"><thead><tr><th>Tarih</th><th>Doğru</th><th>Süre</th><th>Zorlandığı</th></tr></thead><tbody>${st.exams.map(e=>`<tr><td>${e.d}</td><td>${e.c} / ${e.n}</td><td>${Math.floor(e.s/60)} dk ${e.s%60} sn</td><td style="white-space:normal">${weak(e)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Henüz deneme sınavı yapılmadı.</p>')+
-    '<h3 style="margin:14px 0 4px">Tales matematik denemeleri</h3>'+(st.tales.length?`<div class="scroll"><table class="ex"><thead><tr><th>Tarih</th><th>Puan</th><th>Doğru</th><th>Boş</th><th>Süre</th><th>Zorlandığı</th></tr></thead><tbody>${st.tales.map(e=>`<tr><td>${e.d}</td><td>${e.p} / 75</td><td>${e.c} / 15</td><td>${e.b}</td><td>${Math.floor(e.s/60)} dk ${e.s%60} sn</td><td style="white-space:normal">${e.w.map(k=>GAMES[k]?.name).filter(Boolean).join(', ')||'—'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Henüz Tales denemesi yapılmadı.</p>');
+  $('exams').innerHTML=`<h3 style="margin:8px 0 4px">BİLSEM deneme sınavları</h3>`+(st.exams.length?`<div class="scroll"><table class="ex"><thead><tr><th>Tarih</th><th>Doğru</th><th>Süre</th><th>Zorlandığı</th></tr></thead><tbody>${st.exams.map(e=>`<tr><td>${e.d}</td><td>${e.c} / ${e.n}</td><td>${Math.floor(e.s/60)} dk ${e.s%60} sn</td><td style="white-space:normal">${weak(e)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Henüz deneme sınavı yapılmadı.</p>')+
+    [['matematik',st.tales],['fen',st.fen]].map(([nm,X])=>`<h3 style="margin:14px 0 4px">Tales ${nm} denemeleri</h3>`+(X.length?`<div class="scroll"><table class="ex"><thead><tr><th>Tarih</th><th>Puan</th><th>Doğru</th><th>Boş</th><th>Süre</th><th>Zorlandığı</th></tr></thead><tbody>${X.map(e=>`<tr><td>${e.d}</td><td>${e.p} / 75</td><td>${e.c} / 15</td><td>${e.b}</td><td>${Math.floor(e.s/60)} dk ${e.s%60} sn</td><td style="white-space:normal">${e.w.map(k=>GAMES[k]?.name).filter(Boolean).join(', ')||'—'}</td></tr>`).join('')}</tbody></table></div>`:`<p class="note">Henüz ${nm} denemesi yapılmadı.</p>`)).join('');
 }
 
 $('cards').addEventListener('click',e=>{
-  const t=e.target.closest('[data-tab]');if(t){st.tab=+t.dataset.tab;save();home();return}
+  const t=e.target.closest('[data-tab]');if(t){st.tab=+t.dataset.tab;st.sub[st.tab>3?'t':'b']=st.tab;save();home();return}
   const c=e.target.closest('[data-go]');if(c){$('cat-'+c.dataset.go).scrollIntoView({behavior:'smooth',block:'start'});return}
-  const b=e.target.closest('.card');if(!b||!b.dataset.k)return;first=false;b.dataset.k==='exam'?intro():b.dataset.k==='tex'?introTales():openSheet(b.dataset.k)});
+  const b=e.target.closest('.card');if(!b||!b.dataset.k)return;first=false;b.dataset.k==='exam'?intro():b.dataset.k==='tex'?introTales():b.dataset.k==='fex'?introTales(true):openSheet(b.dataset.k)});
 $('shL').addEventListener('click',e=>{const b=e.target.closest('.lvb');if(!b)return;const k=$('sheet').dataset.k,m=+b.dataset.m;st.modes[k]=m;save();closeSheet();start(k,m)});
 $('shX').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))closeSheet()});
@@ -1569,7 +1783,7 @@ $('spk').addEventListener('click',()=>{voiceOn=!voiceOn;localStorage.setItem(TKE
 $('quit').addEventListener('click',()=>{
   if(G.exam&&!G.done&&!quitArmed){quitArmed=true;say(`${G.tales?'Denemeden':'Sınavdan'} çıkmak istiyorsan geri tuşuna bir daha dokun.`,false);return}
   home()});
-$('again').addEventListener('click',()=>G.k==='exam'?intro():G.k==='tex'?introTales():start(G.k,G.m));
+$('again').addEventListener('click',()=>G.k==='exam'?intro():G.tales?introTales(G.fen):start(G.k,G.m));
 $('home2').addEventListener('click',home);
 $('toParent').addEventListener('click',parent);
 $('back').addEventListener('click',home);
@@ -1578,7 +1792,7 @@ $('voiceTry').addEventListener('click',()=>{const v=pickVoice();if(v==='off'){lo
 $('examGo').addEventListener('click',startExam);
 $('examBack').addEventListener('click',home);
 let armed=false;$('reset').addEventListener('click',()=>{if(!armed){armed=true;$('reset').textContent='Emin misiniz? Tekrar dokunun';setTimeout(()=>{armed=false;$('reset').textContent='Sıfırla'},3000);return}
-  for(const k in GAMES)st[k]={lv:1,c:0,t:0,run:0};st.stars=0;st.exams=[];st.tales=[];st.modes={};save();armed=false;$('reset').textContent='Sıfırla';parent()});
+  for(const k in GAMES)st[k]={lv:1,c:0,t:0,run:0};st.stars=0;st.exams=[];st.tales=[];st.fen=[];st.modes={};save();armed=false;$('reset').textContent='Sıfırla';parent()});
 spkUI();home();
 }
 </script>
